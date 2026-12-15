@@ -1,0 +1,6 @@
+2026-12-15T11:16:00.581489+00:00
+$ kubectl --context=kind-tp7-k8s get nodes -o wide
+NAME                    STATUS   ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION            CONTAINER-RUNTIME
+tp7-k8s-control-plane   Ready    control-plane   37h   v1.37.0   172.27.0.2    <none>        Debian GNU/Linux 13 (trixie)   7.3.6-1-cachyos (amd64)   containerd://2.3.4
+
+exit=0

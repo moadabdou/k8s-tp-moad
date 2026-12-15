@@ -1,0 +1,687 @@
+2026-12-15T11:20:20.595592+00:00
+$ gh run view 49528043937 --repo moadabdou/k8s-tp-moad --log
+build-push	Set up job	﻿2026-12-15T11:19:46.2742543Z Current runner version: '2.338.2'
+build-push	Set up job	2026-12-15T11:19:46.2761857Z ##[group]Runner Image Provisioner
+build-push	Set up job	2026-12-15T11:19:46.2762685Z Hosted Compute Agent
+build-push	Set up job	2026-12-15T11:19:46.2763157Z Version: 20261111.635
+build-push	Set up job	2026-12-15T11:19:46.2763676Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+build-push	Set up job	2026-12-15T11:19:46.2764306Z Build Date: 2026-11-11T01:49:01Z
+build-push	Set up job	2026-12-15T11:19:46.2764852Z Worker ID: {0f2be922-dc73-47f2-a350-4af8a647758e}
+build-push	Set up job	2026-12-15T11:19:46.2765434Z Region: centralus
+build-push	Set up job	2026-12-15T11:19:46.2766054Z Cloud: Azure
+build-push	Set up job	2026-12-15T11:19:46.2766514Z ##[endgroup]
+build-push	Set up job	2026-12-15T11:19:46.2767948Z ##[group]Operating System
+build-push	Set up job	2026-12-15T11:19:46.2768543Z Ubuntu
+build-push	Set up job	2026-12-15T11:19:46.2769016Z 26.04.1
+build-push	Set up job	2026-12-15T11:19:46.2769429Z LTS
+build-push	Set up job	2026-12-15T11:19:46.2769828Z ##[endgroup]
+build-push	Set up job	2026-12-15T11:19:46.2770328Z ##[group]Runner Image
+build-push	Set up job	2026-12-15T11:19:46.2770801Z Image: ubuntu-26.04
+build-push	Set up job	2026-12-15T11:19:46.2771261Z Version: 20261129.15.1
+build-push	Set up job	2026-12-15T11:19:46.2772118Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+build-push	Set up job	2026-12-15T11:19:46.2773824Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+build-push	Set up job	2026-12-15T11:19:46.2774627Z ##[endgroup]
+build-push	Set up job	2026-12-15T11:19:46.2775636Z ##[group]GITHUB_TOKEN Permissions
+build-push	Set up job	2026-12-15T11:19:46.2777917Z Contents: write
+build-push	Set up job	2026-12-15T11:19:46.2778448Z Metadata: read
+build-push	Set up job	2026-12-15T11:19:46.2778900Z Packages: write
+build-push	Set up job	2026-12-15T11:19:46.2779374Z ##[endgroup]
+build-push	Set up job	2026-12-15T11:19:46.2781110Z Secret source: Actions
+build-push	Set up job	2026-12-15T11:19:46.2781866Z Cache mode: write
+build-push	Set up job	2026-12-15T11:19:46.2782439Z Prepare workflow directory
+build-push	Set up job	2026-12-15T11:19:46.3094117Z Prepare all required actions
+build-push	Set up job	2026-12-15T11:19:46.3151420Z Getting action download info
+build-push	Set up job	2026-12-15T11:19:46.6873334Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+build-push	Set up job	2026-12-15T11:19:46.7827135Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+build-push	Set up job	2026-12-15T11:19:46.9008798Z Download action repository 'docker/login-action@v3' (SHA:c94ce9fb468520275223c153574b00df6fe4bcc9)
+build-push	Set up job	2026-12-15T11:19:47.3725953Z Download action repository 'docker/build-push-action@v6' (SHA:10e90e3645eae34f1e60eeb005ba3a3d33f178e8)
+build-push	Set up job	2026-12-15T11:19:47.9288666Z Complete job name: build-push
+build-push	Run actions/checkout@v4	﻿2026-12-15T11:19:48.0066829Z ##[group]Run actions/checkout@v4
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.0068144Z with:
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.0069019Z   repository: moadabdou/k8s-tp-moad
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.0076002Z   token: ***
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.0076873Z   ssh-strict: true
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.0077700Z   ssh-user: git
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.0078541Z   persist-credentials: true
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.0079467Z   clean: true
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.0080305Z   sparse-checkout-cone-mode: true
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.0081307Z   fetch-depth: 1
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.0082119Z   fetch-tags: false
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.0082969Z   show-progress: true
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.0083826Z   lfs: false
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.0084601Z   submodules: false
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.0085482Z   set-safe-directory: true
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.0086560Z   allow-unsafe-pr-checkout: false
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.0087679Z ##[endgroup]
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.2311569Z Syncing repository: moadabdou/k8s-tp-moad
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.2315235Z ##[group]Getting Git version info
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.2317238Z Working directory is '/home/runner/work/k8s-tp-moad/k8s-tp-moad'
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.2320335Z [command]/usr/bin/git version
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.2321802Z git version 2.56.1
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.2326066Z ##[endgroup]
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.2333736Z Temporarily overriding HOME='/home/runner/work/_temp/6e8c54cc-070a-4b7a-bff3-895c45159720' before making global git config changes
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.2336573Z Adding repository directory to the temporary git global config as a safe directory
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.2339233Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/k8s-tp-moad/k8s-tp-moad
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.2389640Z Deleting the contents of '/home/runner/work/k8s-tp-moad/k8s-tp-moad'
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.2394625Z ##[group]Initializing the repository
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.2399170Z [command]/usr/bin/git init /home/runner/work/k8s-tp-moad/k8s-tp-moad
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.2473132Z hint: Using 'master' as the name for the initial branch. This default branch name
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.2475084Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.2505595Z hint: to use in all of your new repositories, which will suppress this warning,
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.2509269Z hint: call:
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.2511000Z hint:
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.2512589Z hint: 	git config --global init.defaultBranch <name>
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.2514407Z hint:
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.2515630Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.2517839Z hint: 'development'. The just-created branch can be renamed via this command:
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.2519456Z hint:
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.2520306Z hint: 	git branch -m <name>
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.2521345Z hint:
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.2522707Z hint: Disable this message with "git config set advice.defaultBranchName false"
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.2524853Z Initialized empty Git repository in /home/runner/work/k8s-tp-moad/k8s-tp-moad/.git/
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.2528955Z [command]/usr/bin/git remote add origin https://github.com/moadabdou/k8s-tp-moad
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.2587612Z ##[endgroup]
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.2589708Z ##[group]Disabling automatic garbage collection
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.2591308Z [command]/usr/bin/git config --local gc.auto 0
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.2594813Z ##[endgroup]
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.2596668Z ##[group]Setting up auth
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.2597926Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.2619103Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.2998844Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.3023057Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.3283714Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.3313084Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.3514166Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.3543640Z ##[endgroup]
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.3545762Z ##[group]Fetching the repository
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.3553313Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +c54f67b18d121e7de8d02875e51e994ce2e94743:refs/remotes/origin/main
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.6693863Z From https://github.com/moadabdou/k8s-tp-moad
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.6695701Z  * [new ref]         c54f67b18d121e7de8d02875e51e994ce2e94743 -> origin/main
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.6699356Z ##[endgroup]
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.6701039Z ##[group]Determining the checkout info
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.6702743Z ##[endgroup]
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.6706008Z [command]/usr/bin/git sparse-checkout disable
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.6750967Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.6775248Z ##[group]Checking out the ref
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.6778374Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.6833056Z Switched to a new branch 'main'
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.6837662Z branch 'main' set up to track 'origin/main'.
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.6845172Z ##[endgroup]
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.6876860Z [command]/usr/bin/git log -1 --format=%H
+build-push	Run actions/checkout@v4	2026-12-15T11:19:48.6894333Z c54f67b18d121e7de8d02875e51e994ce2e94743
+build-push	Run actions/setup-python@v5	﻿2026-12-15T11:19:48.7194495Z ##[group]Run actions/setup-python@v5
+build-push	Run actions/setup-python@v5	2026-12-15T11:19:48.7195497Z with:
+build-push	Run actions/setup-python@v5	2026-12-15T11:19:48.7196594Z   python-version: 3.12
+build-push	Run actions/setup-python@v5	2026-12-15T11:19:48.7197426Z   check-latest: false
+build-push	Run actions/setup-python@v5	2026-12-15T11:19:48.7203974Z   token: ***
+build-push	Run actions/setup-python@v5	2026-12-15T11:19:48.7204784Z   update-environment: true
+build-push	Run actions/setup-python@v5	2026-12-15T11:19:48.7205671Z   allow-prereleases: false
+build-push	Run actions/setup-python@v5	2026-12-15T11:19:48.7206654Z   freethreaded: false
+build-push	Run actions/setup-python@v5	2026-12-15T11:19:48.7207440Z ##[endgroup]
+build-push	Run actions/setup-python@v5	2026-12-15T11:19:48.8389680Z ##[group]Installed versions
+build-push	Run actions/setup-python@v5	2026-12-15T11:19:48.8471095Z (node:2136) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+build-push	Run actions/setup-python@v5	2026-12-15T11:19:48.8474106Z (Use `node --trace-deprecation ...` to show where the warning was created)
+build-push	Run actions/setup-python@v5	2026-12-15T11:19:48.8476069Z Successfully set up CPython (3.12.16)
+build-push	Run actions/setup-python@v5	2026-12-15T11:19:48.8478212Z ##[endgroup]
+build-push	Test API before build	﻿2026-12-15T11:19:48.8625067Z ##[group]Run pip install -r api/requirements.txt pytest && python -m pytest api/ -v
+build-push	Test API before build	2026-12-15T11:19:48.8627475Z ^[[36;1mpip install -r api/requirements.txt pytest && python -m pytest api/ -v^[[0m
+build-push	Test API before build	2026-12-15T11:19:48.8663664Z shell: /usr/bin/bash -e {0}
+build-push	Test API before build	2026-12-15T11:19:48.8664696Z env:
+build-push	Test API before build	2026-12-15T11:19:48.8665766Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+build-push	Test API before build	2026-12-15T11:19:48.8667574Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+build-push	Test API before build	2026-12-15T11:19:48.8668966Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+build-push	Test API before build	2026-12-15T11:19:48.8670242Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+build-push	Test API before build	2026-12-15T11:19:48.8671500Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+build-push	Test API before build	2026-12-15T11:19:48.8672784Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+build-push	Test API before build	2026-12-15T11:19:48.8673928Z ##[endgroup]
+build-push	Test API before build	2026-12-15T11:19:49.5621413Z Collecting pytest
+build-push	Test API before build	2026-12-15T11:19:49.6192479Z   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+build-push	Test API before build	2026-12-15T11:19:49.6443132Z Collecting Flask==3.1.2 (from -r api/requirements.txt (line 1))
+build-push	Test API before build	2026-12-15T11:19:49.6569856Z   Downloading flask-3.1.2-py3-none-any.whl.metadata (3.2 kB)
+build-push	Test API before build	2026-12-15T11:19:49.6814713Z Collecting gunicorn==23.0.0 (from -r api/requirements.txt (line 2))
+build-push	Test API before build	2026-12-15T11:19:49.6941278Z   Downloading gunicorn-23.0.0-py3-none-any.whl.metadata (4.4 kB)
+build-push	Test API before build	2026-12-15T11:19:49.7195513Z Collecting psycopg==3.2.10 (from psycopg[binary]==3.2.10->-r api/requirements.txt (line 3))
+build-push	Test API before build	2026-12-15T11:19:49.7321461Z   Downloading psycopg-3.2.10-py3-none-any.whl.metadata (4.6 kB)
+build-push	Test API before build	2026-12-15T11:19:49.7543398Z Collecting blinker>=1.9.0 (from Flask==3.1.2->-r api/requirements.txt (line 1))
+build-push	Test API before build	2026-12-15T11:19:49.7670988Z   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+build-push	Test API before build	2026-12-15T11:19:49.7906893Z Collecting click>=8.1.3 (from Flask==3.1.2->-r api/requirements.txt (line 1))
+build-push	Test API before build	2026-12-15T11:19:49.8032491Z   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+build-push	Test API before build	2026-12-15T11:19:49.8238121Z Collecting itsdangerous>=2.2.0 (from Flask==3.1.2->-r api/requirements.txt (line 1))
+build-push	Test API before build	2026-12-15T11:19:49.8362543Z   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+build-push	Test API before build	2026-12-15T11:19:49.8588696Z Collecting jinja2>=3.1.2 (from Flask==3.1.2->-r api/requirements.txt (line 1))
+build-push	Test API before build	2026-12-15T11:19:49.8715432Z   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+build-push	Test API before build	2026-12-15T11:19:49.9461129Z Collecting markupsafe>=2.1.1 (from Flask==3.1.2->-r api/requirements.txt (line 1))
+build-push	Test API before build	2026-12-15T11:19:49.9586770Z   Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+build-push	Test API before build	2026-12-15T11:19:49.9832032Z Collecting werkzeug>=3.1.0 (from Flask==3.1.2->-r api/requirements.txt (line 1))
+build-push	Test API before build	2026-12-15T11:19:49.9959028Z   Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+build-push	Test API before build	2026-12-15T11:19:50.0204061Z Collecting packaging (from gunicorn==23.0.0->-r api/requirements.txt (line 2))
+build-push	Test API before build	2026-12-15T11:19:50.0331604Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+build-push	Test API before build	2026-12-15T11:19:50.0570164Z Collecting typing-extensions>=4.6 (from psycopg==3.2.10->psycopg[binary]==3.2.10->-r api/requirements.txt (line 3))
+build-push	Test API before build	2026-12-15T11:19:50.0696135Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+build-push	Test API before build	2026-12-15T11:19:50.2020826Z Collecting psycopg-binary==3.2.10 (from psycopg[binary]==3.2.10->-r api/requirements.txt (line 3))
+build-push	Test API before build	2026-12-15T11:19:50.2148941Z   Downloading psycopg_binary-3.2.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.0 kB)
+build-push	Test API before build	2026-12-15T11:19:50.2360408Z Collecting iniconfig>=2 (from pytest)
+build-push	Test API before build	2026-12-15T11:19:50.2486028Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+build-push	Test API before build	2026-12-15T11:19:50.2706664Z Collecting pluggy<2,>=1.6 (from pytest)
+build-push	Test API before build	2026-12-15T11:19:50.2832948Z   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+build-push	Test API before build	2026-12-15T11:19:50.3078857Z Collecting pygments>=2.15 (from pytest)
+build-push	Test API before build	2026-12-15T11:19:50.3205438Z   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+build-push	Test API before build	2026-12-15T11:19:50.3392018Z Downloading flask-3.1.2-py3-none-any.whl (103 kB)
+build-push	Test API before build	2026-12-15T11:19:50.3707110Z Downloading gunicorn-23.0.0-py3-none-any.whl (85 kB)
+build-push	Test API before build	2026-12-15T11:19:50.3881226Z Downloading psycopg-3.2.10-py3-none-any.whl (206 kB)
+build-push	Test API before build	2026-12-15T11:19:50.4146112Z Downloading psycopg_binary-3.2.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.4 MB)
+build-push	Test API before build	2026-12-15T11:19:50.4789892Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.4/4.4 MB 69.4 MB/s  0:00:00
+build-push	Test API before build	2026-12-15T11:19:50.4918925Z Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+build-push	Test API before build	2026-12-15T11:19:50.5083259Z Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+build-push	Test API before build	2026-12-15T11:19:50.5227939Z Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+build-push	Test API before build	2026-12-15T11:19:50.5371858Z Downloading click-8.5.1-py3-none-any.whl (126 kB)
+build-push	Test API before build	2026-12-15T11:19:50.5521404Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+build-push	Test API before build	2026-12-15T11:19:50.5663147Z Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+build-push	Test API before build	2026-12-15T11:19:50.5813276Z Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+build-push	Test API before build	2026-12-15T11:19:50.5963277Z Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+build-push	Test API before build	2026-12-15T11:19:50.6107398Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+build-push	Test API before build	2026-12-15T11:19:50.6259462Z Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+build-push	Test API before build	2026-12-15T11:19:50.6370983Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 112.9 MB/s  0:00:00
+build-push	Test API before build	2026-12-15T11:19:50.6497551Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+build-push	Test API before build	2026-12-15T11:19:50.6643073Z Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+build-push	Test API before build	2026-12-15T11:19:50.7488026Z Installing collected packages: typing-extensions, pygments, psycopg-binary, pluggy, packaging, markupsafe, itsdangerous, iniconfig, click, blinker, werkzeug, pytest, psycopg, jinja2, gunicorn, Flask
+build-push	Test API before build	2026-12-15T11:19:52.0661782Z 
+build-push	Test API before build	2026-12-15T11:19:52.0677287Z Successfully installed Flask-3.1.2 blinker-1.9.0 click-8.5.1 gunicorn-23.0.0 iniconfig-2.3.1 itsdangerous-2.2.0 jinja2-3.1.6 markupsafe-3.0.4 packaging-26.4 pluggy-1.7.0 psycopg-3.2.10 psycopg-binary-3.2.10 pygments-2.21.0 pytest-9.2.0 typing-extensions-4.16.0 werkzeug-3.1.9
+build-push	Test API before build	2026-12-15T11:19:52.0684106Z 
+build-push	Test API before build	2026-12-15T11:19:52.0684458Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+build-push	Test API before build	2026-12-15T11:19:52.0685078Z [notice] To update, run: pip install --upgrade pip
+build-push	Test API before build	2026-12-15T11:19:52.3246210Z ============================= test session starts ==============================
+build-push	Test API before build	2026-12-15T11:19:52.3247151Z platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /opt/hostedtoolcache/Python/3.12.16/x64/bin/python
+build-push	Test API before build	2026-12-15T11:19:52.3247869Z cachedir: .pytest_cache
+build-push	Test API before build	2026-12-15T11:19:52.3248254Z rootdir: /home/runner/work/k8s-tp-moad/k8s-tp-moad
+build-push	Test API before build	2026-12-15T11:19:52.5489663Z collecting ... collected 1 item
+build-push	Test API before build	2026-12-15T11:19:52.5490030Z 
+build-push	Test API before build	2026-12-15T11:19:52.5728872Z api/test_app.py::test_health PASSED                                      [100%]
+build-push	Test API before build	2026-12-15T11:19:52.5729918Z 
+build-push	Test API before build	2026-12-15T11:19:52.5730262Z ============================== 1 passed in 0.23s ===============================
+build-push	Run docker/login-action@v3	﻿2026-12-15T11:19:52.6262261Z ##[group]Run docker/login-action@v3
+build-push	Run docker/login-action@v3	2026-12-15T11:19:52.6262525Z with:
+build-push	Run docker/login-action@v3	2026-12-15T11:19:52.6262713Z   registry: ghcr.io
+build-push	Run docker/login-action@v3	2026-12-15T11:19:52.6262909Z   username: moadabdou
+build-push	Run docker/login-action@v3	2026-12-15T11:19:52.6265339Z   password: ***
+build-push	Run docker/login-action@v3	2026-12-15T11:19:52.6265545Z   logout: true
+build-push	Run docker/login-action@v3	2026-12-15T11:19:52.6265723Z env:
+build-push	Run docker/login-action@v3	2026-12-15T11:19:52.6266070Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+build-push	Run docker/login-action@v3	2026-12-15T11:19:52.6266425Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+build-push	Run docker/login-action@v3	2026-12-15T11:19:52.6266771Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+build-push	Run docker/login-action@v3	2026-12-15T11:19:52.6267083Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+build-push	Run docker/login-action@v3	2026-12-15T11:19:52.6267401Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+build-push	Run docker/login-action@v3	2026-12-15T11:19:52.6267711Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+build-push	Run docker/login-action@v3	2026-12-15T11:19:52.6267979Z ##[endgroup]
+build-push	Run docker/login-action@v3	2026-12-15T11:19:52.8672085Z Logging into ghcr.io...
+build-push	Run docker/login-action@v3	2026-12-15T11:19:52.8689235Z (node:2173) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+build-push	Run docker/login-action@v3	2026-12-15T11:19:52.8690148Z (Use `node --trace-deprecation ...` to show where the warning was created)
+build-push	Run docker/login-action@v3	2026-12-15T11:19:53.4050269Z Login Succeeded!
+build-push	Run docker/build-push-action@v6	﻿2026-12-15T11:19:53.4217616Z ##[group]Run docker/build-push-action@v6
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.4217911Z with:
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.4218100Z   context: ./api
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.4218297Z   push: true
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.4218576Z   tags: ghcr.io/moadabdou/ensah-api:c54f67b18d121e7de8d02875e51e994ce2e94743
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.4219022Z   labels: org.opencontainers.image.source=https://github.com/moadabdou/k8s-tp-moad
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.4219365Z   load: false
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.4219543Z   no-cache: false
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.4219724Z   pull: false
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.4221447Z   github-token: ***
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.4221633Z env:
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.4221861Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.4222213Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.4222561Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.4222875Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.4223219Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.4223571Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.4223845Z ##[endgroup]
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.6197821Z (node:2194) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.6198753Z (Use `node --trace-deprecation ...` to show where the warning was created)
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.6223907Z ##[group]GitHub Actions runtime token ACs
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.6232881Z refs/heads/main: read/write
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.6234031Z ##[endgroup]
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.6234547Z ##[group]Docker info
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.6297165Z [command]/usr/bin/docker version
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.6526422Z Client: Docker Engine - Community
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.6534265Z  Version:           29.4.2
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.6534918Z  API version:       1.54
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.6535563Z  Go version:        go1.26.2
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.6536346Z  Git commit:        055a478
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.6537030Z  Built:             Fri May  1 10:24:04 2026
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.6537766Z  OS/Arch:           linux/amd64
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.6548138Z  Context:           default
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.6559747Z 
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.6560409Z Server: Docker Engine - Community
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.6560924Z  Engine:
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.6561338Z   Version:          29.4.2
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.6561821Z   API version:      1.54 (minimum version 1.40)
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.6562301Z   Go version:       go1.26.2
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.6562708Z   Git commit:       d329809
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.6563125Z   Built:            Fri May  1 10:24:04 2026
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.6563611Z   OS/Arch:          linux/amd64
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.6564073Z   Experimental:     false
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.6564492Z  containerd:
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.6564856Z   Version:          v2.4.2
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.6565326Z   GitCommit:        b7a25261e029d68978bbf290df0a62fc819b3c51
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.6566312Z  runc:
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.6566663Z   Version:          1.5.3
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.6567095Z   GitCommit:        v1.5.3-0-g46365c62
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.6567598Z  docker-init:
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.6567960Z   Version:          0.19.0
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.6568348Z   GitCommit:        de40ad0
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.6588274Z [command]/usr/bin/docker info
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8441533Z Client: Docker Engine - Community
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8441943Z  Version:    29.4.2
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8442187Z  Context:    default
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8442425Z  Debug Mode: false
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8442653Z  Plugins:
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8442911Z   buildx: Docker Buildx (Docker Inc.)
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8443186Z     Version:  v0.39.1
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8443461Z     Path:     /usr/libexec/docker/cli-plugins/docker-buildx
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8443811Z   compose: Docker Compose (Docker Inc.)
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8444074Z     Version:  v5.1.3
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8444334Z     Path:     /usr/libexec/docker/cli-plugins/docker-compose
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8444585Z 
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8444679Z Server:
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8444877Z  Containers: 0
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8445443Z   Running: 0
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8445667Z   Paused: 0
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8446069Z   Stopped: 0
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8446315Z  Images: 6
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8446552Z  Server Version: 29.4.2
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8446774Z  Storage Driver: overlayfs
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8447051Z   driver-type: io.containerd.snapshotter.v1
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8447584Z  Logging Driver: json-file
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8448042Z  Cgroup Driver: systemd
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8448535Z  Cgroup Version: 2
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8448965Z  Plugins:
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8449283Z   Volume: local
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8449748Z   Network: bridge host ipvlan macvlan null overlay
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8450364Z   Log: awslogs fluentd gcplogs gelf journald json-file local splunk syslog
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8451016Z  CDI spec directories:
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8451467Z   /etc/cdi
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8451717Z   /var/run/cdi
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8451942Z  Swarm: inactive
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8452150Z  Runtimes: io.containerd.runc.v2 runc
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8452394Z  Default Runtime: runc
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8452594Z  Init Binary: docker-init
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8452857Z  containerd version: b7a25261e029d68978bbf290df0a62fc819b3c51
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8453150Z  runc version: v1.5.3-0-g46365c62
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8453375Z  init version: de40ad0
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8453565Z  Security Options:
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8453747Z   apparmor
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8454024Z   seccomp
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8454453Z    Profile: builtin
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8454872Z   cgroupns
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8455292Z  Kernel Version: 7.0.0-1020-azure
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8455871Z  Operating System: Ubuntu 26.04.1 LTS
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8456311Z  OSType: linux
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8456740Z  Architecture: x86_64
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8457081Z  CPUs: 4
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8457389Z  Total Memory: 15.61GiB
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8457758Z  Name: runnervm5g69j
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8458223Z  ID: 5e6d5f43-d65b-4607-ab1a-5e3524e9d4fe
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8458695Z  Docker Root Dir: /var/lib/docker
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8459180Z  Debug Mode: false
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8459682Z  Username: githubactions
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8460141Z  Experimental: false
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8460578Z  Insecure Registries:
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8461129Z   ::1/128
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8461506Z   127.0.0.0/8
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8461945Z  Live Restore Enabled: false
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8462418Z  Firewall Backend: iptables
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8462765Z 
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8463538Z ##[endgroup]
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8463996Z ##[group]Proxy configuration
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8464342Z No proxy configuration found
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.8464747Z ##[endgroup]
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.9089797Z ##[group]Buildx version
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.9114111Z [command]/usr/bin/docker buildx version
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.9630460Z github.com/docker/buildx v0.39.1 334b63fe2bb0f0e89a8fd067704a0d113f57ec25
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.9653236Z ##[endgroup]
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:53.9654176Z ##[group]Builder info
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0489285Z {
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0489658Z   "nodes": [
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0489920Z     {
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0490175Z       "name": "default",
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0490489Z       "endpoint": "default",
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0490798Z       "status": "running",
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0491098Z       "buildkit": "v0.29.0",
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0491557Z       "platforms": "linux/amd64,linux/amd64/v2,linux/amd64/v3,linux/amd64/v4",
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0492056Z       "features": {
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0492475Z         "Automatically load images to the Docker Engine image store": true,
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0492950Z         "Cache export": true,
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0493258Z         "Direct push": true,
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0493607Z         "Docker exporter": true,
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0493956Z         "Multi-platform build": true,
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0494309Z         "OCI exporter": true,
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0494653Z         "Prefer image digest": true
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0494983Z       },
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0495264Z       "labels": {
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0495712Z         "org.mobyproject.buildkit.worker.apparmor.profile": "docker-default",
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0496850Z         "org.mobyproject.buildkit.worker.containerd.namespace": "moby",
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0497451Z         "org.mobyproject.buildkit.worker.containerd.uuid": "f03b5b00-3134-4347-930b-3de43eec6ae8",
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0498066Z         "org.mobyproject.buildkit.worker.executor": "containerd",
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0498655Z         "org.mobyproject.buildkit.worker.hostname": "runnervm5g69j",
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0499303Z         "org.mobyproject.buildkit.worker.moby.host-gateway-ip": "172.17.0.1",
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0499871Z         "org.mobyproject.buildkit.worker.network": "host",
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0500426Z         "org.mobyproject.buildkit.worker.selinux.enabled": "false",
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0500983Z         "org.mobyproject.buildkit.worker.snapshotter": "overlayfs"
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0501425Z       },
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0501690Z       "gcPolicy": [
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0501956Z         {
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0502212Z           "all": false,
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0502509Z           "filter": [
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0502819Z             "type==source.local",
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0503175Z             "type==exec.cachemount",
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0503551Z             "type==source.git.checkout"
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0503882Z           ],
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0504156Z           "keepDuration": "48h0m0s",
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0504527Z           "maxUsedSpace": "1.93GiB"
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0504843Z         },
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0505078Z         {
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0505326Z           "all": false,
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0505627Z           "keepDuration": "1440h0m0s",
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0506182Z           "reservedSpace": "13.97GiB",
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0506515Z           "maxUsedSpace": "108GiB",
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0506888Z           "minFreeSpace": "27.01GiB"
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0507197Z         },
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0507451Z         {
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0507715Z           "all": false,
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0508041Z           "reservedSpace": "13.97GiB",
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0508409Z           "maxUsedSpace": "108GiB",
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0508736Z           "minFreeSpace": "27.01GiB"
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0509049Z         },
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0509287Z         {
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0509545Z           "all": true,
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0509869Z           "reservedSpace": "13.97GiB",
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0510239Z           "maxUsedSpace": "108GiB",
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0510590Z           "minFreeSpace": "27.01GiB"
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0510921Z         }
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0511176Z       ]
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0511422Z     }
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0511638Z   ],
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0511906Z   "name": "default",
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0512192Z   "driver": "docker"
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0512464Z }
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.0513117Z ##[endgroup]
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.1781654Z [command]/usr/bin/docker buildx build --iidfile /home/runner/work/_temp/docker-actions-toolkit-wtetWx/build-iidfile-30accf2266.txt --label org.opencontainers.image.source=https://github.com/moadabdou/k8s-tp-moad --tag ghcr.io/moadabdou/ensah-api:c54f67b18d121e7de8d02875e51e994ce2e94743 --metadata-file /home/runner/work/_temp/docker-actions-toolkit-wtetWx/build-metadata-aacb8b0930.json --push ./api
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.3843414Z #0 building with "default" instance using docker driver
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.3843920Z 
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.3844409Z #1 [internal] load build definition from Dockerfile
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.3844890Z #1 transferring dockerfile: 336B done
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.3845267Z #1 DONE 0.0s
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.3845611Z 
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.3846083Z #2 [auth] library/python:pull token for registry-1.docker.io
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.5351765Z #2 DONE 0.0s
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.5352038Z 
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.5352374Z #3 [internal] load metadata for docker.io/library/python:3.12-slim
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.8818611Z #3 DONE 0.6s
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.9909519Z 
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.9910302Z #4 [internal] load .dockerignore
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.9910821Z #4 transferring context: 2B done
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.9911548Z #4 DONE 0.0s
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.9911764Z 
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.9911913Z #5 [internal] load build context
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.9912224Z #5 transferring context: 1.14kB done
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.9912531Z #5 DONE 0.0s
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.9912796Z 
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.9913195Z #6 [1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.9914048Z #6 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.0s done
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:54.9914991Z #6 sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233 248B / 248B 0.1s done
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:55.0922106Z #6 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 0B / 12.12MB 0.2s
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:55.0922972Z #6 sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 0B / 1.29MB 0.2s
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:55.0923742Z #6 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 0B / 29.84MB 0.2s
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:55.2330491Z #6 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 12.12MB / 12.12MB 0.3s done
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:55.2331918Z #6 sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 1.29MB / 1.29MB 0.2s done
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:55.3923132Z #6 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 29.84MB / 29.84MB 0.5s
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:55.5772194Z #6 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 29.84MB / 29.84MB 0.5s done
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:55.5773156Z #6 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:55.9333110Z #6 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 0.5s done
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:55.9333795Z #6 DONE 1.0s
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:56.1328864Z 
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:56.1329966Z #6 [1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:56.1331198Z #6 extracting sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 0.0s done
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:56.1331995Z #6 extracting sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:56.2071436Z #6 extracting sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 0.2s done
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:56.2071970Z #6 DONE 1.3s
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:56.3645783Z 
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:56.3646614Z #6 [1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:56.3647229Z #6 extracting sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233 done
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:56.3647613Z #6 DONE 1.3s
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:56.3647733Z 
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:56.3647839Z #7 [2/5] WORKDIR /app
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:57.2420073Z #7 DONE 1.0s
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:57.4074675Z 
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:57.4075186Z #8 [3/5] COPY requirements.txt .
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:57.4075982Z #8 DONE 0.0s
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:57.4076193Z 
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:57.4076431Z #9 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:58.4630573Z #9 1.206 Collecting Flask==3.1.2 (from -r requirements.txt (line 1))
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:58.5710837Z #9 1.271   Downloading flask-3.1.2-py3-none-any.whl.metadata (3.2 kB)
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:58.5711576Z #9 1.299 Collecting gunicorn==23.0.0 (from -r requirements.txt (line 2))
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:58.5712119Z #9 1.314   Downloading gunicorn-23.0.0-py3-none-any.whl.metadata (4.4 kB)
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:58.6749565Z #9 1.342 Collecting psycopg==3.2.10 (from psycopg[binary]==3.2.10->-r requirements.txt (line 3))
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:58.6750234Z #9 1.357   Downloading psycopg-3.2.10-py3-none-any.whl.metadata (4.6 kB)
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:58.6750717Z #9 1.378 Collecting blinker>=1.9.0 (from Flask==3.1.2->-r requirements.txt (line 1))
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:58.6751182Z #9 1.393   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:58.6751660Z #9 1.418 Collecting click>=8.1.3 (from Flask==3.1.2->-r requirements.txt (line 1))
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:58.8244160Z #9 1.434   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:58.8244900Z #9 1.452 Collecting itsdangerous>=2.2.0 (from Flask==3.1.2->-r requirements.txt (line 1))
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:58.8245358Z #9 1.467   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:58.8245979Z #9 1.489 Collecting jinja2>=3.1.2 (from Flask==3.1.2->-r requirements.txt (line 1))
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:58.8246527Z #9 1.504   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:58.8246977Z #9 1.568 Collecting markupsafe>=2.1.1 (from Flask==3.1.2->-r requirements.txt (line 1))
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:58.9384058Z #9 1.583   Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:58.9384893Z #9 1.607 Collecting werkzeug>=3.1.0 (from Flask==3.1.2->-r requirements.txt (line 1))
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:58.9385413Z #9 1.622   Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:58.9386117Z #9 1.644 Collecting packaging (from gunicorn==23.0.0->-r requirements.txt (line 2))
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:58.9386671Z #9 1.659   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:58.9387241Z #9 1.682 Collecting typing-extensions>=4.6 (from psycopg==3.2.10->psycopg[binary]==3.2.10->-r requirements.txt (line 3))
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:59.0927541Z #9 1.696   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:59.0928332Z #9 1.836 Collecting psycopg-binary==3.2.10 (from psycopg[binary]==3.2.10->-r requirements.txt (line 3))
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:59.2107293Z #9 1.851   Downloading psycopg_binary-3.2.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.0 kB)
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:59.2108002Z #9 1.872 Downloading flask-3.1.2-py3-none-any.whl (103 kB)
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:59.2108351Z #9 1.908 Downloading gunicorn-23.0.0-py3-none-any.whl (85 kB)
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:59.2108726Z #9 1.926 Downloading psycopg-3.2.10-py3-none-any.whl (206 kB)
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:59.2109209Z #9 1.954 Downloading psycopg_binary-3.2.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.4 MB)
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:59.3172614Z #9 2.000    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.4/4.4 MB 99.2 MB/s eta 0:00:00
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:59.3173302Z #9 2.016 Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:59.3173792Z #9 2.031 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:59.3174272Z #9 2.046 Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:59.3174615Z #9 2.061 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:59.5524100Z #9 2.076 Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:59.5524819Z #9 2.091 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:59.5525551Z #9 2.106 Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:59.5526168Z #9 2.121 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:59.5527106Z #9 2.145 Installing collected packages: typing-extensions, psycopg-binary, packaging, markupsafe, itsdangerous, click, blinker, werkzeug, psycopg, jinja2, gunicorn, Flask
+build-push	Run docker/build-push-action@v6	2026-12-15T11:19:59.9885259Z #9 2.732 Successfully installed Flask-3.1.2 blinker-1.9.0 click-8.5.1 gunicorn-23.0.0 itsdangerous-2.2.0 jinja2-3.1.6 markupsafe-3.0.4 packaging-26.4 psycopg-3.2.10 psycopg-binary-3.2.10 typing-extensions-4.16.0 werkzeug-3.1.9
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:00.2148656Z #9 2.732 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:00.2149911Z #9 2.808 
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:00.2150167Z #9 2.808 [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:00.2150816Z #9 2.808 [notice] To update, run: pip install --upgrade pip
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:00.3229807Z #9 DONE 3.1s
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:00.4940842Z 
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:00.4941288Z #10 [5/5] COPY app.py .
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:00.4941621Z #10 DONE 0.0s
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:00.4941754Z 
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:00.4941872Z #11 exporting to image
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:00.4942101Z #11 exporting layers
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:01.3536237Z #11 exporting layers 1.0s done
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:01.5181235Z #11 exporting manifest sha256:e956bb8872757e07ce5b45236f3b8eb702fc28722516987655958cae11ba0106 done
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:01.5182475Z #11 exporting config sha256:731e4c6f95d34dd368842632bad465ae7a15adcce1bd3edfa448e072ccabef8a done
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:01.5192451Z #11 exporting attestation manifest sha256:03a1955620b1b4e9e8105622b3836e1ba410671cf107d10c83e4be973c73ccee done
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:01.5193569Z #11 exporting manifest list sha256:a0196b4f8257e9decf1b3452325941c9f45df3ded46de2dae4e7cc1aa008362c done
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:01.5194438Z #11 naming to ghcr.io/moadabdou/ensah-api:c54f67b18d121e7de8d02875e51e994ce2e94743 done
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:01.5194985Z #11 pushing layers
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:01.6686545Z #11 ...
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:01.6686775Z 
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:01.6686981Z #12 [auth] moadabdou/ensah-api:pull,push token for ghcr.io
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:01.6687326Z #12 DONE 0.0s
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:01.8188768Z 
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:01.8189573Z #11 exporting to image
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:06.1683410Z #11 pushing layers 4.8s done
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:06.1684218Z #11 pushing manifest for ghcr.io/moadabdou/ensah-api:c54f67b18d121e7de8d02875e51e994ce2e94743@sha256:a0196b4f8257e9decf1b3452325941c9f45df3ded46de2dae4e7cc1aa008362c
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.7487701Z #11 pushing manifest for ghcr.io/moadabdou/ensah-api:c54f67b18d121e7de8d02875e51e994ce2e94743@sha256:a0196b4f8257e9decf1b3452325941c9f45df3ded46de2dae4e7cc1aa008362c 1.6s done
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.7488743Z #11 DONE 7.4s
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.7947868Z 
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.7948630Z #13 resolving provenance for metadata file
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.7949126Z #13 DONE 0.0s
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8002637Z ##[group]ImageID
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8003268Z sha256:a0196b4f8257e9decf1b3452325941c9f45df3ded46de2dae4e7cc1aa008362c
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8004093Z ##[endgroup]
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8004635Z ##[group]Digest
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8005181Z sha256:a0196b4f8257e9decf1b3452325941c9f45df3ded46de2dae4e7cc1aa008362c
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8005989Z ##[endgroup]
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8006473Z ##[group]Metadata
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8006717Z {
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8006983Z   "buildx.build.provenance": {
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8007285Z     "builder": {
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8007551Z       "id": ""
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8007781Z     },
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8008144Z     "buildType": "https://mobyproject.org/buildkit@v1",
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8008556Z     "materials": [
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8008797Z       {
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8009174Z         "uri": "pkg:docker/python@3.12-slim?platform=linux%2Famd64",
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8009901Z         "digest": {
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8010356Z           "sha256": "5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016"
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8010980Z         }
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8011196Z       }
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8011502Z     ],
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8011690Z     "invocation": {
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8011892Z       "configSource": {
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8012108Z         "entryPoint": "Dockerfile"
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8012343Z       },
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8012523Z       "parameters": {
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8012723Z         "frontend": "dockerfile.v0",
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8012956Z         "args": {
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8013348Z           "label:org.opencontainers.image.source": "https://github.com/moadabdou/k8s-tp-moad"
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8013857Z         },
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8014047Z         "locals": [
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8014222Z           {
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8014474Z             "name": "context"
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8014748Z           },
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8014989Z           {
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8015362Z             "name": "dockerfile"
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8015597Z           }
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8015781Z         ]
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8016084Z       },
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8016283Z       "environment": {
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8016548Z         "platform": "linux/amd64"
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8016880Z       }
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8017105Z     }
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8017307Z   },
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8017631Z   "buildx.build.ref": "default/default/o3jdg46vlebhtdqyc3y2wdjbh",
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8018050Z   "containerimage.descriptor": {
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8018428Z     "mediaType": "application/vnd.oci.image.index.v1+json",
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8018943Z     "digest": "sha256:a0196b4f8257e9decf1b3452325941c9f45df3ded46de2dae4e7cc1aa008362c",
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8019479Z     "size": 856
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8019726Z   },
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8020074Z   "containerimage.digest": "sha256:a0196b4f8257e9decf1b3452325941c9f45df3ded46de2dae4e7cc1aa008362c",
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8020586Z   "image.name": "ghcr.io/moadabdou/ensah-api:c54f67b18d121e7de8d02875e51e994ce2e94743"
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8020919Z }
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8021385Z ##[endgroup]
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8021755Z ##[group]Reference
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8021986Z default/default/o3jdg46vlebhtdqyc3y2wdjbh
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8022332Z ##[endgroup]
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8022641Z ##[group]Check build summary support
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8023096Z Build summary supported!
+build-push	Run docker/build-push-action@v6	2026-12-15T11:20:07.8023476Z ##[endgroup]
+build-push	Update desired image version in Git	﻿2026-12-15T11:20:07.8119011Z ##[group]Run python -m pip install PyYAML
+build-push	Update desired image version in Git	2026-12-15T11:20:07.8119346Z ^[[36;1mpython -m pip install PyYAML^[[0m
+build-push	Update desired image version in Git	2026-12-15T11:20:07.8119586Z ^[[36;1mpython - <<'PY'^[[0m
+build-push	Update desired image version in Git	2026-12-15T11:20:07.8119795Z ^[[36;1mimport os, yaml^[[0m
+build-push	Update desired image version in Git	2026-12-15T11:20:07.8120006Z ^[[36;1mfrom pathlib import Path^[[0m
+build-push	Update desired image version in Git	2026-12-15T11:20:07.8120260Z ^[[36;1mp = Path('ensah-app/values-dev.yaml')^[[0m
+build-push	Update desired image version in Git	2026-12-15T11:20:07.8120532Z ^[[36;1mv = yaml.safe_load(p.read_text())^[[0m
+build-push	Update desired image version in Git	2026-12-15T11:20:07.8120812Z ^[[36;1mv['api']['image']['tag'] = os.environ['IMAGE_TAG']^[[0m
+build-push	Update desired image version in Git	2026-12-15T11:20:07.8121110Z ^[[36;1mp.write_text(yaml.safe_dump(v))^[[0m
+build-push	Update desired image version in Git	2026-12-15T11:20:07.8121333Z ^[[36;1mPY^[[0m
+build-push	Update desired image version in Git	2026-12-15T11:20:07.8121521Z ^[[36;1mgit config user.name ci-bot^[[0m
+build-push	Update desired image version in Git	2026-12-15T11:20:07.8121798Z ^[[36;1mgit config user.email ci-bot@users.noreply.github.com^[[0m
+build-push	Update desired image version in Git	2026-12-15T11:20:07.8122097Z ^[[36;1mgit add ensah-app/values-dev.yaml^[[0m
+build-push	Update desired image version in Git	2026-12-15T11:20:07.8122415Z ^[[36;1mgit diff --cached --quiet || git commit -m "ci: api ${GITHUB_SHA::7}"^[[0m
+build-push	Update desired image version in Git	2026-12-15T11:20:07.8122742Z ^[[36;1mgit pull --rebase origin main^[[0m
+build-push	Update desired image version in Git	2026-12-15T11:20:07.8123012Z ^[[36;1mgit push origin HEAD:main^[[0m
+build-push	Update desired image version in Git	2026-12-15T11:20:07.8143132Z shell: /usr/bin/bash -e {0}
+build-push	Update desired image version in Git	2026-12-15T11:20:07.8143379Z env:
+build-push	Update desired image version in Git	2026-12-15T11:20:07.8143622Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+build-push	Update desired image version in Git	2026-12-15T11:20:07.8143985Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+build-push	Update desired image version in Git	2026-12-15T11:20:07.8144344Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+build-push	Update desired image version in Git	2026-12-15T11:20:07.8144881Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+build-push	Update desired image version in Git	2026-12-15T11:20:07.8145195Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+build-push	Update desired image version in Git	2026-12-15T11:20:07.8145511Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+build-push	Update desired image version in Git	2026-12-15T11:20:07.8146084Z   IMAGE_TAG: c54f67b18d121e7de8d02875e51e994ce2e94743
+build-push	Update desired image version in Git	2026-12-15T11:20:07.8146355Z ##[endgroup]
+build-push	Update desired image version in Git	2026-12-15T11:20:08.1495535Z Collecting PyYAML
+build-push	Update desired image version in Git	2026-12-15T11:20:08.2004847Z   Downloading pyyaml-6.0.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+build-push	Update desired image version in Git	2026-12-15T11:20:08.2171015Z Downloading pyyaml-6.0.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (848 kB)
+build-push	Update desired image version in Git	2026-12-15T11:20:08.2760155Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 848.8/848.8 kB 22.0 MB/s  0:00:00
+build-push	Update desired image version in Git	2026-12-15T11:20:08.3003832Z Installing collected packages: PyYAML
+build-push	Update desired image version in Git	2026-12-15T11:20:08.3478271Z Successfully installed PyYAML-6.0.5
+build-push	Update desired image version in Git	2026-12-15T11:20:08.3484683Z 
+build-push	Update desired image version in Git	2026-12-15T11:20:08.3485037Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+build-push	Update desired image version in Git	2026-12-15T11:20:08.3485522Z [notice] To update, run: pip install --upgrade pip
+build-push	Update desired image version in Git	2026-12-15T11:20:08.4350634Z [main 779e5d6] ci: api c54f67b
+build-push	Update desired image version in Git	2026-12-15T11:20:08.4351203Z  1 file changed, 1 insertion(+), 1 deletion(-)
+build-push	Update desired image version in Git	2026-12-15T11:20:08.7685169Z From https://github.com/moadabdou/k8s-tp-moad
+build-push	Update desired image version in Git	2026-12-15T11:20:08.7685726Z  * branch            main       -> FETCH_HEAD
+build-push	Update desired image version in Git	2026-12-15T11:20:08.7686279Z    c54f67b..43cd545  main       -> origin/main
+build-push	Update desired image version in Git	2026-12-15T11:20:08.7782647Z Rebasing (1/1)
+build-push	Update desired image version in Git	2026-12-15T11:20:08.7783128Z Successfully rebased and updated refs/heads/main.
+build-push	Update desired image version in Git	2026-12-15T11:20:10.1147260Z To https://github.com/moadabdou/k8s-tp-moad
+build-push	Update desired image version in Git	2026-12-15T11:20:10.1147854Z    43cd545..75e63da  HEAD -> main
+build-push	Post Run docker/build-push-action@v6	﻿2026-12-15T11:20:10.1275731Z Post job cleanup.
+build-push	Post Run docker/build-push-action@v6	2026-12-15T11:20:10.3158648Z ##[group]Generating build summary
+build-push	Post Run docker/build-push-action@v6	2026-12-15T11:20:10.3162159Z exporting build record to /home/runner/work/_temp/docker-actions-toolkit-3C4VjO/export
+build-push	Post Run docker/build-push-action@v6	2026-12-15T11:20:10.3172304Z (node:2591) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+build-push	Post Run docker/build-push-action@v6	2026-12-15T11:20:10.3173196Z (Use `node --trace-deprecation ...` to show where the warning was created)
+build-push	Post Run docker/build-push-action@v6	2026-12-15T11:20:10.4897140Z [command]/usr/bin/docker buildx history export --builder default --output /home/runner/work/_temp/docker-actions-toolkit-3C4VjO/export/moadabdou~k8s-tp-moad~O3JDG4.dockerbuild o3jdg46vlebhtdqyc3y2wdjbh --finalize
+build-push	Post Run docker/build-push-action@v6	2026-12-15T11:20:10.6028958Z Build record written to /home/runner/work/_temp/docker-actions-toolkit-3C4VjO/export/moadabdou~k8s-tp-moad~O3JDG4.dockerbuild (23.12 KB)
+build-push	Post Run docker/build-push-action@v6	2026-12-15T11:20:10.6045345Z Uploading moadabdou~k8s-tp-moad~O3JDG4.dockerbuild to blob storage
+build-push	Post Run docker/build-push-action@v6	2026-12-15T11:20:10.8605033Z Beginning upload of artifact content to blob storage
+build-push	Post Run docker/build-push-action@v6	2026-12-15T11:20:10.8677227Z (node:2591) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+build-push	Post Run docker/build-push-action@v6	2026-12-15T11:20:10.8683719Z Uploaded bytes 23675
+build-push	Post Run docker/build-push-action@v6	2026-12-15T11:20:11.0212620Z Finished uploading artifact content to blob storage!
+build-push	Post Run docker/build-push-action@v6	2026-12-15T11:20:11.0216430Z SHA256 hash of uploaded artifact is 32c4f0180dbda4ec856aa2c234f70b4bd3341273804c3c7d88b682bcdf2c0797
+build-push	Post Run docker/build-push-action@v6	2026-12-15T11:20:11.0217751Z Finalizing artifact upload
+build-push	Post Run docker/build-push-action@v6	2026-12-15T11:20:11.4341076Z Artifact successfully finalized (16871174191)
+build-push	Post Run docker/build-push-action@v6	2026-12-15T11:20:11.4342218Z Artifact download URL: https://github.com/moadabdou/k8s-tp-moad/actions/runs/49528043937/artifacts/16871174191
+build-push	Post Run docker/build-push-action@v6	2026-12-15T11:20:11.4363507Z Writing summary
+build-push	Post Run docker/build-push-action@v6	2026-12-15T11:20:11.4375174Z ##[endgroup]
+build-push	Post Run docker/build-push-action@v6	2026-12-15T11:20:11.4376178Z ##[group]Removing temp folder /home/runner/work/_temp/docker-actions-toolkit-wtetWx
+build-push	Post Run docker/build-push-action@v6	2026-12-15T11:20:11.4378687Z ##[endgroup]
+build-push	Post Run docker/build-push-action@v6	2026-12-15T11:20:11.4379369Z ##[group]Post cache
+build-push	Post Run docker/build-push-action@v6	2026-12-15T11:20:11.4379870Z State not set
+build-push	Post Run docker/build-push-action@v6	2026-12-15T11:20:11.4380597Z ##[endgroup]
+build-push	Post Run docker/login-action@v3	﻿2026-12-15T11:20:11.4514524Z Post job cleanup.
+build-push	Post Run docker/login-action@v3	2026-12-15T11:20:11.6952003Z ##[group]Logout from ghcr.io
+build-push	Post Run docker/login-action@v3	2026-12-15T11:20:11.6968657Z (node:2692) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+build-push	Post Run docker/login-action@v3	2026-12-15T11:20:11.6969469Z (Use `node --trace-deprecation ...` to show where the warning was created)
+build-push	Post Run docker/login-action@v3	2026-12-15T11:20:11.7006857Z [command]/usr/bin/docker logout ghcr.io
+build-push	Post Run docker/login-action@v3	2026-12-15T11:20:11.7147619Z Removing login credentials for ghcr.io
+build-push	Post Run docker/login-action@v3	2026-12-15T11:20:11.7176936Z ##[endgroup]
+build-push	Post Run docker/login-action@v3	2026-12-15T11:20:11.7178140Z ##[group]Post cache
+build-push	Post Run docker/login-action@v3	2026-12-15T11:20:11.7178838Z State not set
+build-push	Post Run docker/login-action@v3	2026-12-15T11:20:11.7180045Z ##[endgroup]
+build-push	Post Run actions/setup-python@v5	﻿2026-12-15T11:20:11.7342068Z Post job cleanup.
+build-push	Post Run actions/setup-python@v5	2026-12-15T11:20:11.8442547Z (node:2712) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+build-push	Post Run actions/setup-python@v5	2026-12-15T11:20:11.8443763Z (Use `node --trace-deprecation ...` to show where the warning was created)
+build-push	Post Run actions/checkout@v4	﻿2026-12-15T11:20:11.8585111Z Post job cleanup.
+build-push	Post Run actions/checkout@v4	2026-12-15T11:20:11.9364398Z [command]/usr/bin/git version
+build-push	Post Run actions/checkout@v4	2026-12-15T11:20:11.9398314Z git version 2.56.1
+build-push	Post Run actions/checkout@v4	2026-12-15T11:20:11.9427455Z Temporarily overriding HOME='/home/runner/work/_temp/bcc5f2fb-4f48-4c85-b340-835b0e874b5e' before making global git config changes
+build-push	Post Run actions/checkout@v4	2026-12-15T11:20:11.9428725Z Adding repository directory to the temporary git global config as a safe directory
+build-push	Post Run actions/checkout@v4	2026-12-15T11:20:11.9430987Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/k8s-tp-moad/k8s-tp-moad
+build-push	Post Run actions/checkout@v4	2026-12-15T11:20:11.9463355Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+build-push	Post Run actions/checkout@v4	2026-12-15T11:20:11.9493165Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+build-push	Post Run actions/checkout@v4	2026-12-15T11:20:11.9737102Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+build-push	Post Run actions/checkout@v4	2026-12-15T11:20:11.9738359Z http.https://github.com/.extraheader
+build-push	Post Run actions/checkout@v4	2026-12-15T11:20:11.9748234Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+build-push	Post Run actions/checkout@v4	2026-12-15T11:20:11.9772655Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+build-push	Post Run actions/checkout@v4	2026-12-15T11:20:11.9997171Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+build-push	Post Run actions/checkout@v4	2026-12-15T11:20:12.0025627Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+build-push	Complete job	﻿2026-12-15T11:20:12.0350264Z Cleaning up orphan processes
+build-push	Complete job	2026-12-15T11:20:12.0612773Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, docker/build-push-action@v6, docker/login-action@v3. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+
+exit=0

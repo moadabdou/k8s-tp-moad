@@ -1,0 +1,259 @@
+\input{preamble.tex}\begin{document}\input{cover.tex}\hypersetup{pageanchor=true}\setcounter{page}{2}\tableofcontents
+\clearpage\tagline{TP 08 / CI/CD et GitOps}\section{Objectifs et environnement}
+Automatiser les changements de code depuis GitHub jusqu’au cluster. Git conserve la version désirée ; GitHub Actions teste et publie une image, puis Argo CD réconcilie les ressources Kubernetes à partir du chart Helm.
+
+Machine de 7,5 Gio de RAM : réutilisation du cluster kind tp7-k8s à un nœud. Les clusters TP6 et my-lovely-cluster sont arrêtés. Le namespace dev est transféré de Helm à Argo CD ; les Secrets, volumes et le contrôleur Envoy existants sont conservés. Argo CD v3.6.6 est installé dans argocd.
+
+\begin{tcolorbox}[terminalbox]\color{codefg}
+\begin{Verbatim}[commandchars=\\\{\},breaklines=true,breakanywhere=true,baselinestretch=1,fontsize=\scriptsize]
+\TP{l+m}{2026}\TP{g+go}{\TPZhy{}}\TP{l+m}{12}\TP{g+go}{\TPZhy{}15T11:}\TP{l+m}{16}\TP{g+go}{:}\TP{l+m}{00.581489}\TP{g+go}{+}\TP{l+m}{00}\TP{g+go}{:}\TP{l+m}{00}
+\TP{g+gp}{\TPZdl{}} \TP{n+nb}{kubectl} \TP{n+na}{\TPZhy{}\TPZhy{}context}\TP{o}{=}\TP{n+nv}{kind\TPZhy{}tp7\TPZhy{}k8s} \TP{k}{get} \TP{n+nv}{nodes} \TP{n+na}{\TPZhy{}o} \TP{n+nv}{wide}
+\TP{g+gh}{NAME            }\TP{g+gh}{        STATUS  }\TP{g+gh}{ ROLES          }\TP{g+gh}{ AGE   VERSION  }\TP{g+gh}{ INTERNAL\TPZhy{}IP   E}\TP{g+gh}{XTERNAL\TPZhy{}IP   OS\TPZhy{}}\TP{g+gh}{IMAGE           }\TP{g+gh}{            KERN}\TP{g+gh}{EL\TPZhy{}VERSION      }\TP{g+gh}{      CONTAINER\TPZhy{}}\TP{g+gh}{RUNTIME}
+\TP{g+go}{tp7\TPZhy{}k8s\TPZhy{}control\TPZhy{}}\TP{g+go}{plane   }\TP{g+gi}{Ready}\TP{g+go}{    control\TPZhy{}plan}\TP{g+go}{e   37h   v1.}\TP{l+m}{37.0}\TP{g+go}{   }\TP{l+m}{172.27.0.2}\TP{g+go}{    \TPZlt{}none\TPZgt{}      }\TP{g+go}{  Debian GNU/Lin}\TP{g+go}{ux }\TP{l+m}{13}\TP{g+go}{ (trixie)   }\TP{l+m}{7.3.6}\TP{g+go}{\TPZhy{}}\TP{l+m}{1}\TP{g+go}{\TPZhy{}cachyos (amd64)}\TP{g+go}{   containerd://}\TP{l+m}{2.3.4}
+
+\TP{g+go}{exit=}\TP{l+m}{0}
+\end{Verbatim}
+\end{tcolorbox}
+Source : evidence/nodes.txt
+
+Dépôt public : https://github.com/moadabdou/k8s-tp-moad. Les captures sont issues du navigateur connecté à Argo CD ; les extraits de commandes correspondent aux fichiers bruts du dossier evidence. Aucun secret ni kubeconfig n’est inclus.
+
+\clearpage\tagline{TP 08 / CI/CD et GitOps}\section{Architecture et organisation}
+\begin{tcolorbox}[terminalbox]\color{codefg}
+\begin{Verbatim}[commandchars=\\\{\},breaklines=true,breakanywhere=true,baselinestretch=1,fontsize=\small]
+\TP{n+nv}{api/}                       \TP{c}{\TPZsh{}} \TP{n+nv}{Flask,} \TP{n+nv}{Dockerfile,} \TP{n+nv}{test} \TP{n+nv}{de} \TP{n+nv}{santé}
+\TP{n+nv}{.github/workflow}\TP{n+nv}{s/ci.yaml}   \TP{c}{\TPZsh{}} \TP{n+nv}{test,} \TP{n+nv}{build,} \TP{n+nv}{publication,} \TP{n+nv}{commit}
+\TP{n+nv}{ensah\TPZhy{}app/}                 \TP{c}{\TPZsh{}} \TP{n+nv}{chart} \TP{n+nv}{et} \TP{n+nv}{values} \TP{n+nv}{dev/prod}
+\TP{n+nv}{argocd/app\TPZhy{}dev.y}\TP{n+nv}{aml}         \TP{c}{\TPZsh{}} \TP{n+nv}{synchronisation} \TP{n+nv}{automatique}
+\TP{n+nv}{argocd/app\TPZhy{}prod.}\TP{n+nv}{yaml}        \TP{c}{\TPZsh{}} \TP{n+nv}{synchronisation} \TP{n+nv}{manuelle}
+\TP{n+nv}{scripts/}                   \TP{c}{\TPZsh{}} \TP{n+nv}{expériences,} \TP{n+nv}{captures,} \TP{n+nv}{rapport}
+\TP{n+nv}{evidence/}                  \TP{c}{\TPZsh{}} \TP{n+nv}{sorties} \TP{n+nv}{et} \TP{n+nv}{captures} \TP{n+nv}{réelles}
+\end{Verbatim}
+\end{tcolorbox}
+Chaîne : push API → test pytest → image GHCR étiquetée SHA → commit du tag dans values-dev.yaml → lecture du dépôt par Argo CD → rendu Helm → mise à jour Kubernetes. Le filtre api/** évite une boucle CI lors du commit des valeurs par le robot.
+
+Le chart conserve les trois tiers du TP7 : frontend NGINX, API Flask et PostgreSQL, avec Gateway API, restrictions réseau et conteneurs durcis. Le Secret db-cred reste créé hors Git. releaseName app-dev conserve les noms attendus par les sélecteurs et les politiques réseau.
+
+\clearpage\tagline{TP 08 / CI/CD et GitOps}\section{Partie A — Pipeline CI}
+\begin{tcolorbox}[terminalbox]\color{codefg}
+\begin{Verbatim}[commandchars=\\\{\},breaklines=true,breakanywhere=true,baselinestretch=1,fontsize=\scriptsize]
+\TP{n+nt}{name}\TP{p}{:}\TP{+w}{ }\TP{l+lScalar+lScalarPlain}{ci\TPZhy{}api}
+\TP{n+nt}{on}\TP{p}{:}
+\TP{+w}{  }\TP{n+nt}{push}\TP{p}{:}
+\TP{+w}{    }\TP{n+nt}{branches}\TP{p}{:}\TP{+w}{ }\TP{p+pIndicator}{[}\TP{n+nv}{main}\TP{p+pIndicator}{]}
+\TP{+w}{    }\TP{n+nt}{paths}\TP{p}{:}\TP{+w}{ }\TP{p+pIndicator}{[}\TP{l+s}{\TPZsq{}}\TP{l+s}{api/**}\TP{l+s}{\TPZsq{}}\TP{p+pIndicator}{]}
+\TP{+w}{  }\TP{n+nt}{workflow\TPZus{}dispatc}\TP{n+nt}{h}\TP{p}{:}
+\TP{n+nt}{permissions}\TP{p}{:}
+\TP{+w}{  }\TP{n+nt}{contents}\TP{p}{:}\TP{+w}{ }\TP{l+lScalar+lScalarPlain}{write}
+\TP{+w}{  }\TP{n+nt}{packages}\TP{p}{:}\TP{+w}{ }\TP{l+lScalar+lScalarPlain}{write}
+\TP{n+nt}{concurrency}\TP{p}{:}
+\TP{+w}{  }\TP{n+nt}{group}\TP{p}{:}\TP{+w}{ }\TP{l+lScalar+lScalarPlain}{ci\TPZhy{}api\TPZhy{}main}
+\TP{+w}{  }\TP{n+nt}{cancel\TPZhy{}in\TPZhy{}progre}\TP{n+nt}{ss}\TP{p}{:}\TP{+w}{ }\TP{l+lScalar+lScalarPlain}{false}
+\TP{n+nt}{jobs}\TP{p}{:}
+\TP{+w}{  }\TP{n+nt}{build\TPZhy{}push}\TP{p}{:}
+\TP{+w}{    }\TP{n+nt}{runs\TPZhy{}on}\TP{p}{:}\TP{+w}{ }\TP{l+lScalar+lScalarPlain}{ubuntu\TPZhy{}latest}
+\TP{+w}{    }\TP{n+nt}{steps}\TP{p}{:}
+\TP{+w}{      }\TP{p+pIndicator}{\TPZhy{}}\TP{+w}{ }\TP{n+nt}{uses}\TP{p}{:}\TP{+w}{ }\TP{l+lScalar+lScalarPlain}{actions/checkout}\TP{l+lScalar+lScalarPlain}{@v4}
+\TP{+w}{      }\TP{p+pIndicator}{\TPZhy{}}\TP{+w}{ }\TP{n+nt}{uses}\TP{p}{:}\TP{+w}{ }\TP{l+lScalar+lScalarPlain}{actions/setup\TPZhy{}py}\TP{l+lScalar+lScalarPlain}{thon@v5}
+\TP{+w}{        }\TP{n+nt}{with}\TP{p}{:}
+\TP{+w}{          }\TP{n+nt}{python\TPZhy{}version}\TP{p}{:}\TP{+w}{ }\TP{l+s}{\TPZsq{}}\TP{l+s}{3.12}\TP{l+s}{\TPZsq{}}
+\TP{+w}{      }\TP{p+pIndicator}{\TPZhy{}}\TP{+w}{ }\TP{n+nt}{name}\TP{p}{:}\TP{+w}{ }\TP{l+lScalar+lScalarPlain}{Test}\TP{l+lScalar+lScalarPlain}{ }\TP{l+lScalar+lScalarPlain}{API}\TP{l+lScalar+lScalarPlain}{ }\TP{l+lScalar+lScalarPlain}{before}\TP{l+lScalar+lScalarPlain}{ }\TP{l+lScalar+lScalarPlain}{build}
+\TP{+w}{        }\TP{n+nt}{run}\TP{p}{:}\TP{+w}{ }\TP{l+lScalar+lScalarPlain}{pip}\TP{l+lScalar+lScalarPlain}{ }\TP{l+lScalar+lScalarPlain}{install}\TP{l+lScalar+lScalarPlain}{ }\TP{l+lScalar+lScalarPlain}{\TPZhy{}r}\TP{l+lScalar+lScalarPlain}{ }\TP{l+lScalar+lScalarPlain}{api/requirements}\TP{l+lScalar+lScalarPlain}{.txt}\TP{l+lScalar+lScalarPlain}{ }\TP{l+lScalar+lScalarPlain}{pytest}\TP{l+lScalar+lScalarPlain}{ }\TP{l+lScalar+lScalarPlain}{\TPZam{}\TPZam{}}\TP{l+lScalar+lScalarPlain}{ }\TP{l+lScalar+lScalarPlain}{python}\TP{l+lScalar+lScalarPlain}{ }\TP{l+lScalar+lScalarPlain}{\TPZhy{}m}\TP{l+lScalar+lScalarPlain}{ }\TP{l+lScalar+lScalarPlain}{pytest}\TP{l+lScalar+lScalarPlain}{ }\TP{l+lScalar+lScalarPlain}{api/}\TP{l+lScalar+lScalarPlain}{ }\TP{l+lScalar+lScalarPlain}{\TPZhy{}v}
+\TP{+w}{      }\TP{p+pIndicator}{\TPZhy{}}\TP{+w}{ }\TP{n+nt}{uses}\TP{p}{:}\TP{+w}{ }\TP{l+lScalar+lScalarPlain}{docker/login\TPZhy{}act}\TP{l+lScalar+lScalarPlain}{ion@v3}
+\TP{+w}{        }\TP{n+nt}{with}\TP{p}{:}
+\TP{+w}{          }\TP{n+nt}{registry}\TP{p}{:}\TP{+w}{ }\TP{l+lScalar+lScalarPlain}{ghcr.io}
+\TP{+w}{          }\TP{n+nt}{username}\TP{p}{:}\TP{+w}{ }\TP{l+lScalar+lScalarPlain}{\TPZdl{}\TPZob{}\TPZob{}}\TP{l+lScalar+lScalarPlain}{ }\TP{l+lScalar+lScalarPlain}{github.actor}\TP{l+lScalar+lScalarPlain}{ }\TP{l+lScalar+lScalarPlain}{\TPZcb{}\TPZcb{}}
+\TP{+w}{          }\TP{n+nt}{password}\TP{p}{:}\TP{+w}{ }\TP{l+lScalar+lScalarPlain}{\TPZdl{}\TPZob{}\TPZob{}}\TP{l+lScalar+lScalarPlain}{ }\TP{l+lScalar+lScalarPlain}{secrets.GITHUB\TPZus{}T}\TP{l+lScalar+lScalarPlain}{OKEN}\TP{l+lScalar+lScalarPlain}{ }\TP{l+lScalar+lScalarPlain}{\TPZcb{}\TPZcb{}}
+\TP{+w}{      }\TP{p+pIndicator}{\TPZhy{}}\TP{+w}{ }\TP{n+nt}{uses}\TP{p}{:}\TP{+w}{ }\TP{l+lScalar+lScalarPlain}{docker/build\TPZhy{}pus}\TP{l+lScalar+lScalarPlain}{h\TPZhy{}action@v6}
+\TP{+w}{        }\TP{n+nt}{with}\TP{p}{:}
+\TP{+w}{          }\TP{n+nt}{context}\TP{p}{:}\TP{+w}{ }\TP{l+lScalar+lScalarPlain}{./api}
+\TP{+w}{          }\TP{n+nt}{push}\TP{p}{:}\TP{+w}{ }\TP{l+lScalar+lScalarPlain}{true}
+\TP{+w}{          }\TP{n+nt}{tags}\TP{p}{:}\TP{+w}{ }\TP{l+lScalar+lScalarPlain}{ghcr.io/moadabdo}\TP{l+lScalar+lScalarPlain}{u/ensah\TPZhy{}api:\TPZdl{}\TPZob{}\TPZob{}}\TP{l+lScalar+lScalarPlain}{ }\TP{l+lScalar+lScalarPlain}{github.sha}\TP{l+lScalar+lScalarPlain}{ }\TP{l+lScalar+lScalarPlain}{\TPZcb{}\TPZcb{}}
+\TP{+w}{          }\TP{n+nt}{labels}\TP{p}{:}\TP{+w}{ }\TP{l+lScalar+lScalarPlain}{org.opencontaine}\TP{l+lScalar+lScalarPlain}{rs.image.source=}\TP{l+lScalar+lScalarPlain}{https://github.c}\TP{l+lScalar+lScalarPlain}{om/moadabdou/k8s}\TP{l+lScalar+lScalarPlain}{\TPZhy{}tp\TPZhy{}moad}
+\TP{+w}{      }\TP{p+pIndicator}{\TPZhy{}}\TP{+w}{ }\TP{n+nt}{name}\TP{p}{:}\TP{+w}{ }\TP{l+lScalar+lScalarPlain}{Update}\TP{l+lScalar+lScalarPlain}{ }\TP{l+lScalar+lScalarPlain}{desired}\TP{l+lScalar+lScalarPlain}{ }\TP{l+lScalar+lScalarPlain}{image}\TP{l+lScalar+lScalarPlain}{ }\TP{l+lScalar+lScalarPlain}{version}\TP{l+lScalar+lScalarPlain}{ }\TP{l+lScalar+lScalarPlain}{in}\TP{l+lScalar+lScalarPlain}{ }\TP{l+lScalar+lScalarPlain}{Git}
+\TP{+w}{        }\TP{n+nt}{env}\TP{p}{:}
+\TP{+w}{          }\TP{n+nt}{IMAGE\TPZus{}TAG}\TP{p}{:}\TP{+w}{ }\TP{l+lScalar+lScalarPlain}{\TPZdl{}\TPZob{}\TPZob{}}\TP{l+lScalar+lScalarPlain}{ }\TP{l+lScalar+lScalarPlain}{github.sha}\TP{l+lScalar+lScalarPlain}{ }\TP{l+lScalar+lScalarPlain}{\TPZcb{}\TPZcb{}}
+\TP{+w}{        }\TP{n+nt}{run}\TP{p}{:}\TP{+w}{ }\TP{p+pIndicator}{|}
+\TP{+w}{          }\TP{n+no}{python \TPZhy{}m pip in}\TP{n+no}{stall PyYAML}
+\TP{+w}{          }\TP{n+no}{python \TPZhy{} \TPZlt{}\TPZlt{}\TPZsq{}PY\TPZsq{}}
+\TP{+w}{          }\TP{n+no}{import os, yaml}
+\TP{+w}{          }\TP{n+no}{from pathlib imp}\TP{n+no}{ort Path}
+\TP{+w}{          }\TP{n+no}{p = Path(\TPZsq{}ensah\TPZhy{}}\TP{n+no}{app/values\TPZhy{}dev.y}\TP{n+no}{aml\TPZsq{})}
+\TP{+w}{          }\TP{n+no}{v = yaml.safe\TPZus{}lo}\TP{n+no}{ad(p.read\TPZus{}text()}\TP{n+no}{)}
+\TP{+w}{          }\TP{n+no}{v[\TPZsq{}api\TPZsq{}][\TPZsq{}image\TPZsq{}}\TP{n+no}{][\TPZsq{}tag\TPZsq{}] = os.en}\TP{n+no}{viron[\TPZsq{}IMAGE\TPZus{}TAG}\TP{n+no}{\TPZsq{}]}
+\TP{+w}{          }\TP{n+no}{p.write\TPZus{}text(yam}\TP{n+no}{l.safe\TPZus{}dump(v))}
+\TP{+w}{          }\TP{n+no}{PY}
+\TP{+w}{          }\TP{n+no}{git config user.}\TP{n+no}{name ci\TPZhy{}bot}
+\TP{+w}{          }\TP{n+no}{git config user.}\TP{n+no}{email ci\TPZhy{}bot@use}\TP{n+no}{rs.noreply.githu}\TP{n+no}{b.com}
+\TP{+w}{          }\TP{n+no}{git add ensah\TPZhy{}ap}\TP{n+no}{p/values\TPZhy{}dev.yam}\TP{n+no}{l}
+\TP{+w}{          }\TP{n+no}{git diff \TPZhy{}\TPZhy{}cache}\TP{n+no}{d \TPZhy{}\TPZhy{}quiet || git}\TP{n+no}{ commit \TPZhy{}m \TPZdq{}ci: }\TP{n+no}{api \TPZdl{}\TPZob{}GITHUB\TPZus{}SHA}\TP{n+no}{::7\TPZcb{}\TPZdq{}}
+\TP{+w}{          }\TP{n+no}{git pull \TPZhy{}\TPZhy{}rebas}\TP{n+no}{e origin main}
+\TP{+w}{          }\TP{n+no}{git push origin }\TP{n+no}{HEAD:main}
+\end{Verbatim}
+\end{tcolorbox}
+\clearpage\tagline{TP 08 / CI/CD et GitOps}\section{Partie A — Tests et publication}
+\begin{tcolorbox}[terminalbox]\color{codefg}
+\begin{Verbatim}[commandchars=\\\{\},breaklines=true,breakanywhere=true,baselinestretch=1,fontsize=\scriptsize]
+\TP{l+lScalar+lScalarPlain}{from}\TP{l+lScalar+lScalarPlain}{ }\TP{l+lScalar+lScalarPlain}{app}\TP{l+lScalar+lScalarPlain}{ }\TP{l+lScalar+lScalarPlain}{import}\TP{l+lScalar+lScalarPlain}{ }\TP{l+lScalar+lScalarPlain}{app}
+
+\TP{l+lScalar+lScalarPlain}{def}\TP{l+lScalar+lScalarPlain}{ }\TP{l+lScalar+lScalarPlain}{test\TPZus{}health()}\TP{p+pIndicator}{:}
+\TP{+w}{    }\TP{l+lScalar+lScalarPlain}{response}\TP{l+lScalar+lScalarPlain}{ }\TP{l+lScalar+lScalarPlain}{=}\TP{l+lScalar+lScalarPlain}{ }\TP{l+lScalar+lScalarPlain}{app.test\TPZus{}client(}\TP{l+lScalar+lScalarPlain}{).get(\TPZdq{}/api/heal}\TP{l+lScalar+lScalarPlain}{th\TPZdq{})}
+\TP{+w}{    }\TP{l+lScalar+lScalarPlain}{assert}\TP{l+lScalar+lScalarPlain}{ }\TP{l+lScalar+lScalarPlain}{response.status\TPZus{}}\TP{l+lScalar+lScalarPlain}{code}\TP{l+lScalar+lScalarPlain}{ }\TP{l+lScalar+lScalarPlain}{==}\TP{l+lScalar+lScalarPlain}{ }\TP{l+lScalar+lScalarPlain}{200}
+\TP{+w}{    }\TP{l+lScalar+lScalarPlain}{assert}\TP{l+lScalar+lScalarPlain}{ }\TP{l+lScalar+lScalarPlain}{response.text.st}\TP{l+lScalar+lScalarPlain}{artswith(\TPZdq{}ok\TPZdq{})}
+\end{Verbatim}
+\end{tcolorbox}
+Le test s’exécute avant le build. Un échec interrompt le job : aucune nouvelle image ni modification du tag ne peut être publiée par les étapes suivantes. Les images sont identifiées par le SHA complet ; le commit du robot relie les valeurs Helm à cette version de code.
+
+\begin{tcolorbox}[terminalbox]\color{codefg}
+\begin{Verbatim}[commandchars=\\\{\},breaklines=true,breakanywhere=true,baselinestretch=1,fontsize=\scriptsize]
+\TP{g+go}{ok \TPZhy{} TP8 GitOps}
+\end{Verbatim}
+\end{tcolorbox}
+Source : evidence/gateway-health.txt
+
+\begin{tcolorbox}[terminalbox]\color{codefg}
+\begin{Verbatim}[commandchars=\\\{\},breaklines=true,breakanywhere=true,baselinestretch=1,fontsize=\scriptsize]
+\TP{g+go}{\TPZob{}\TPZdq{}pod\TPZdq{}:\TPZdq{}app\TPZhy{}dev\TPZhy{}}\TP{g+go}{api\TPZhy{}5d4678d877\TPZhy{}b}\TP{g+go}{4nhl\TPZdq{},\TPZdq{}version\TPZdq{}:}\TP{g+go}{\TPZdq{}}\TP{l+m}{1.0}\TP{g+go}{\TPZdq{},\TPZdq{}visites\TPZdq{}:}\TP{l+m}{4}\TP{g+go}{\TPZcb{}}
+\end{Verbatim}
+\end{tcolorbox}
+Source : evidence/gateway-database.json
+
+Le téléchargement anonyme de l’image par Kubernetes a réussi sans imagePullSecret. GITHUB\_TOKEN est utilisé uniquement dans le runner GitHub pour publier l’image et écrire dans le dépôt ; aucun identifiant du cluster n’est transmis à GitHub.
+
+\clearpage\tagline{TP 08 / CI/CD et GitOps}\section{Parties B et C — Argo CD}
+\begin{tcolorbox}[terminalbox]\color{codefg}
+\begin{Verbatim}[commandchars=\\\{\},breaklines=true,breakanywhere=true,baselinestretch=1,fontsize=\scriptsize]
+\TP{n+nt}{apiVersion}\TP{p}{:}\TP{+w}{ }\TP{l+lScalar+lScalarPlain}{argoproj.io/v1al}\TP{l+lScalar+lScalarPlain}{pha1}
+\TP{n+nt}{kind}\TP{p}{:}\TP{+w}{ }\TP{l+lScalar+lScalarPlain}{Application}
+\TP{n+nt}{metadata}\TP{p}{:}
+\TP{+w}{  }\TP{n+nt}{name}\TP{p}{:}\TP{+w}{ }\TP{l+lScalar+lScalarPlain}{ensah\TPZhy{}app\TPZhy{}dev}
+\TP{+w}{  }\TP{n+nt}{namespace}\TP{p}{:}\TP{+w}{ }\TP{l+lScalar+lScalarPlain}{argocd}
+\TP{n+nt}{spec}\TP{p}{:}
+\TP{+w}{  }\TP{n+nt}{project}\TP{p}{:}\TP{+w}{ }\TP{l+lScalar+lScalarPlain}{default}
+\TP{+w}{  }\TP{n+nt}{source}\TP{p}{:}
+\TP{+w}{    }\TP{n+nt}{repoURL}\TP{p}{:}\TP{+w}{ }\TP{l+lScalar+lScalarPlain}{https://github.c}\TP{l+lScalar+lScalarPlain}{om/moadabdou/k8s}\TP{l+lScalar+lScalarPlain}{\TPZhy{}tp\TPZhy{}moad.git}
+\TP{+w}{    }\TP{n+nt}{targetRevision}\TP{p}{:}\TP{+w}{ }\TP{l+lScalar+lScalarPlain}{main}
+\TP{+w}{    }\TP{n+nt}{path}\TP{p}{:}\TP{+w}{ }\TP{l+lScalar+lScalarPlain}{ensah\TPZhy{}app}
+\TP{+w}{    }\TP{n+nt}{helm}\TP{p}{:}
+\TP{+w}{      }\TP{n+nt}{releaseName}\TP{p}{:}\TP{+w}{ }\TP{l+lScalar+lScalarPlain}{app\TPZhy{}dev}
+\TP{+w}{      }\TP{n+nt}{valueFiles}\TP{p}{:}
+\TP{+w}{      }\TP{p+pIndicator}{\TPZhy{}}\TP{+w}{ }\TP{l+lScalar+lScalarPlain}{values\TPZhy{}dev.yaml}
+\TP{+w}{  }\TP{n+nt}{destination}\TP{p}{:}
+\TP{+w}{    }\TP{n+nt}{server}\TP{p}{:}\TP{+w}{ }\TP{l+lScalar+lScalarPlain}{https://kubernet}\TP{l+lScalar+lScalarPlain}{es.default.svc}
+\TP{+w}{    }\TP{n+nt}{namespace}\TP{p}{:}\TP{+w}{ }\TP{l+lScalar+lScalarPlain}{dev}
+\TP{+w}{  }\TP{n+nt}{syncPolicy}\TP{p}{:}
+\TP{+w}{    }\TP{n+nt}{syncOptions}\TP{p}{:}
+\TP{+w}{    }\TP{p+pIndicator}{\TPZhy{}}\TP{+w}{ }\TP{l+lScalar+lScalarPlain}{CreateNamespace=}\TP{l+lScalar+lScalarPlain}{true}
+\TP{+w}{    }\TP{n+nt}{automated}\TP{p}{:}
+\TP{+w}{      }\TP{n+nt}{prune}\TP{p}{:}\TP{+w}{ }\TP{l+lScalar+lScalarPlain}{true}
+\TP{+w}{      }\TP{n+nt}{selfHeal}\TP{p}{:}\TP{+w}{ }\TP{l+lScalar+lScalarPlain}{true}
+\end{Verbatim}
+\end{tcolorbox}
+L’installation Helm app-dev a été désinstallée avant la prise de contrôle. Le Secret et le PVC ont été conservés. Argo CD est configuré avec une réconciliation de 30 secondes pour le lab. Le lab adapte la santé de la Gateway à sa condition Accepted : kind ne fournit pas d’adresse LoadBalancer. La disponibilité réelle du proxy est vérifiée séparément par des requêtes HTTP /api/health et /api/visites. Les probes des workloads restent contrôlées normalement. L’interface est accessible uniquement par port-forward local ; le mode HTTP interne sert à la capture via ce tunnel.
+
+\shot{../evidence/baseline.png}{Capture réelle Argo CD : baseline}{110mm}
+\clearpage\tagline{TP 08 / CI/CD et GitOps}\section{Scénario 1 — Déploiement continu}
+Le message de /api/health est modifié en ok - TP8 GitOps, puis poussé. GitHub Actions construit une image SHA, le robot modifie les valeurs et Argo CD déploie le nouveau Pod. La réponse HTTP est vérifiée dans le conteneur.
+
+\shot{../evidence/scenario1-continuous.png}{Capture réelle Argo CD : scenario1-continuous}{110mm}
+\begin{tcolorbox}[terminalbox]\color{codefg}
+\begin{Verbatim}[commandchars=\\\{\},breaklines=true,breakanywhere=true,baselinestretch=1,fontsize=\scriptsize]
+\TP{l+m}{2026}\TP{g+go}{\TPZhy{}}\TP{l+m}{12}\TP{g+go}{\TPZhy{}15T11:}\TP{l+m}{21}\TP{g+go}{:}\TP{l+m}{02.768809}\TP{g+go}{+}\TP{l+m}{00}\TP{g+go}{:}\TP{l+m}{00}
+\TP{g+gp}{\TPZdl{}} \TP{n+nb}{kubectl} \TP{n+na}{\TPZhy{}\TPZhy{}context}\TP{o}{=}\TP{n+nv}{kind\TPZhy{}tp7\TPZhy{}k8s} \TP{n+na}{\TPZhy{}n} \TP{n+nv}{dev} \TP{k}{exec} \TP{n+nv}{app\TPZhy{}dev\TPZhy{}api\TPZhy{}b779}\TP{n+nv}{b5749\TPZhy{}5s5m8} \TP{n+na}{\TPZhy{}\TPZhy{}} \TP{n+nv}{python} \TP{n+na}{\TPZhy{}c} \TP{n+nv}{import} \TP{n+nv}{urllib.request}\TP{o}{;}\TP{n+nv}{print(urllib.req}\TP{n+nv}{uest.urlopen(\TPZdq{}ht}\TP{n+nv}{tp://localhost:8}\TP{n+nv}{000/api/health\TPZdq{})}\TP{n+nv}{.read().decode()}\TP{n+nv}{)}
+\TP{g+go}{ok \TPZhy{} TP8 GitOps}
+
+\TP{g+go}{exit=}\TP{l+m}{0}
+\end{Verbatim}
+\end{tcolorbox}
+Source : evidence/scenario1-health.txt
+
+\clearpage\tagline{TP 08 / CI/CD et GitOps}\section{Scénario 2 — Auto-réparation}
+La commande kubectl scale demande cinq réplicas. Le manifeste Git en déclare un ; Argo CD restaure cette valeur sans modification manuelle du Deployment.
+
+\shot{../evidence/scenario2-selfheal.png}{Capture réelle Argo CD : scenario2-selfheal}{110mm}
+\begin{tcolorbox}[terminalbox]\color{codefg}
+\begin{Verbatim}[commandchars=\\\{\},breaklines=true,breakanywhere=true,baselinestretch=1,fontsize=\scriptsize]
+\TP{l+m}{2026}\TP{g+go}{\TPZhy{}}\TP{l+m}{12}\TP{g+go}{\TPZhy{}15T11:}\TP{l+m}{21}\TP{g+go}{:}\TP{l+m}{09.935073}\TP{g+go}{+}\TP{l+m}{00}\TP{g+go}{:}\TP{l+m}{00}
+\TP{g+gp}{\TPZdl{}} \TP{n+nb}{kubectl} \TP{n+na}{\TPZhy{}\TPZhy{}context}\TP{o}{=}\TP{n+nv}{kind\TPZhy{}tp7\TPZhy{}k8s} \TP{n+na}{\TPZhy{}n} \TP{n+nv}{dev} \TP{k}{scale} \TP{n+nv}{deployment/app\TPZhy{}d}\TP{n+nv}{ev\TPZhy{}api} \TP{n+na}{\TPZhy{}\TPZhy{}replicas}\TP{o}{=}\TP{n+nv}{5}
+\TP{g+go}{deployment.apps/}\TP{g+go}{app\TPZhy{}dev\TPZhy{}api }\TP{g+gi}{scaled}
+
+\TP{g+go}{exit=}\TP{l+m}{0}
+\end{Verbatim}
+\end{tcolorbox}
+Source : evidence/scenario2-scale.txt
+
+\clearpage\tagline{TP 08 / CI/CD et GitOps}\section{Scénario 3 — Service supprimé}
+Le Service app-dev-api est supprimé manuellement. Argo CD le recrée. Les UID avant et après sont comparés pour prouver la création d’un nouvel objet.
+
+\shot{../evidence/scenario3-recreated.png}{Capture réelle Argo CD : scenario3-recreated}{110mm}
+\begin{tcolorbox}[terminalbox]\color{codefg}
+\begin{Verbatim}[commandchars=\\\{\},breaklines=true,breakanywhere=true,baselinestretch=1,fontsize=\scriptsize]
+\TP{g+go}{\TPZob{}\TPZdq{}before\TPZdq{}: \TPZdq{}7393}\TP{g+go}{90de\TPZhy{}c398\TPZhy{}}\TP{l+m}{4064}\TP{g+go}{\TPZhy{}9d5f\TPZhy{}6e74e86407}\TP{g+go}{cf\TPZdq{}, \TPZdq{}after\TPZdq{}: \TPZdq{}0}\TP{g+go}{beeccc4\TPZhy{}283e\TPZhy{}4c6}\TP{g+go}{c\TPZhy{}}\TP{l+m}{9144}\TP{g+go}{\TPZhy{}e872e0d79b37\TPZdq{}\TPZcb{}}
+\end{Verbatim}
+\end{tcolorbox}
+Source : evidence/scenario3-uids.json
+
+\clearpage\tagline{TP 08 / CI/CD et GitOps}\section{Scénario 4 — Erreur et état Degraded}
+Le port des probes devient 9999 dans Git. Le nouveau Pod échoue aux probes. Le déploiement est observé jusqu’à son état Degraded, puis le commit fautif est annulé par git revert.
+
+\shot{../evidence/scenario4-degraded.png}{Capture réelle Argo CD : scenario4-degraded}{110mm}
+\clearpage\tagline{TP 08 / CI/CD et GitOps}\section{Scénario 4 — Retour à la version saine}
+Le revert est poussé dans Git ; Argo CD applique la correction et revient à Synced / Healthy. Le rollback passe par Git, ce qui conserve la trace de l’erreur et de son annulation.
+
+\shot{../evidence/scenario4-recovered.png}{Capture réelle Argo CD : scenario4-recovered}{110mm}
+\begin{tcolorbox}[terminalbox]\color{codefg}
+\begin{Verbatim}[commandchars=\\\{\},breaklines=true,breakanywhere=true,baselinestretch=1,fontsize=\scriptsize]
+\TP{l+m}{2026}\TP{g+go}{\TPZhy{}}\TP{l+m}{12}\TP{g+go}{\TPZhy{}15T11:}\TP{l+m}{22}\TP{g+go}{:}\TP{l+m}{40.950511}\TP{g+go}{+}\TP{l+m}{00}\TP{g+go}{:}\TP{l+m}{00}
+\TP{g+gp}{\TPZdl{}} \TP{n+nv}{git} \TP{n+nv}{revert} \TP{n+na}{\TPZhy{}\TPZhy{}no\TPZhy{}edit} \TP{n+nv}{434d6ddd132e0a79}\TP{n+nv}{e8fb23f7bff3feb2}\TP{n+nv}{38d4531b}
+\TP{g+go}{[main 45deaaa] R}\TP{g+go}{evert \TPZdq{}Exercise:}\TP{g+go}{ incorrect API p}\TP{g+go}{robe port\TPZdq{}}
+\TP{g+go}{ Date: Tue Dec }\TP{l+m}{15}\TP{g+go}{ }\TP{l+m}{11}\TP{g+go}{:}\TP{l+m}{22}\TP{g+go}{:}\TP{l+m}{40}\TP{g+go}{ }\TP{l+m}{2026}\TP{g+go}{ +}\TP{l+m}{0000}
+\TP{g+go}{ }\TP{l+m}{1}\TP{g+go}{ file changed, }\TP{l+m}{1}\TP{g+go}{ deletion(\TPZhy{})}
+
+\TP{g+go}{exit=}\TP{l+m}{0}
+\end{Verbatim}
+\end{tcolorbox}
+Source : evidence/scenario4-revert.txt
+
+\clearpage\tagline{TP 08 / CI/CD et GitOps}\section{Questions — Modèles et versions}
+1. Push ou pull ? Dans le modèle push, la CI appelle l’API Kubernetes et doit recevoir des droits sur le cluster. Dans GitOps pull, Argo CD fonctionne à l’intérieur du cluster, lit Git et applique l’état désiré avec ses propres permissions. GitHub n’a donc besoin d’aucun kubeconfig du cluster.
+
+2. Pourquoi le SHA ? Il identifie précisément le code construit et permet de retrouver une version, comparer les environnements et revenir à une image déterminée. latest est un nom mutable : deux Pods peuvent exécuter des versions différentes sous le même tag. Pour une immutabilité stricte, on peut également référencer le digest de l’image.
+
+\clearpage\tagline{TP 08 / CI/CD et GitOps}\section{Questions — Secrets et promotion}
+3. Secrets dans un dépôt public : ne jamais enregistrer les valeurs en clair ni simplement encodées en base64. Employer un gestionnaire externe avec External Secrets, ou des fichiers chiffrés avec SOPS/Sealed Secrets et conserver les clés de déchiffrement hors Git. Dans ce lab, le chart référence uniquement le Secret db-cred préexistant dans chaque namespace.
+
+4. Promotion dev → prod : garder des valeurs séparées, ouvrir une PR qui copie le SHA validé en dev dans values-prod.yaml, faire relire les changements et les résultats de tests, puis fusionner. La production utilise une Application distincte sans synchronisation automatique ; un opérateur déclenche ensuite Sync.
+
+\begin{tcolorbox}[terminalbox]\color{codefg}
+\begin{Verbatim}[commandchars=\\\{\},breaklines=true,breakanywhere=true,baselinestretch=1,fontsize=\scriptsize]
+\TP{n+nt}{apiVersion}\TP{p}{:}\TP{+w}{ }\TP{l+lScalar+lScalarPlain}{argoproj.io/v1al}\TP{l+lScalar+lScalarPlain}{pha1}
+\TP{n+nt}{kind}\TP{p}{:}\TP{+w}{ }\TP{l+lScalar+lScalarPlain}{Application}
+\TP{n+nt}{metadata}\TP{p}{:}
+\TP{+w}{  }\TP{n+nt}{name}\TP{p}{:}\TP{+w}{ }\TP{l+lScalar+lScalarPlain}{ensah\TPZhy{}app\TPZhy{}prod}
+\TP{+w}{  }\TP{n+nt}{namespace}\TP{p}{:}\TP{+w}{ }\TP{l+lScalar+lScalarPlain}{argocd}
+\TP{n+nt}{spec}\TP{p}{:}
+\TP{+w}{  }\TP{n+nt}{project}\TP{p}{:}\TP{+w}{ }\TP{l+lScalar+lScalarPlain}{default}
+\TP{+w}{  }\TP{n+nt}{source}\TP{p}{:}
+\TP{+w}{    }\TP{n+nt}{repoURL}\TP{p}{:}\TP{+w}{ }\TP{l+lScalar+lScalarPlain}{https://github.c}\TP{l+lScalar+lScalarPlain}{om/moadabdou/k8s}\TP{l+lScalar+lScalarPlain}{\TPZhy{}tp\TPZhy{}moad.git}
+\TP{+w}{    }\TP{n+nt}{targetRevision}\TP{p}{:}\TP{+w}{ }\TP{l+lScalar+lScalarPlain}{main}
+\TP{+w}{    }\TP{n+nt}{path}\TP{p}{:}\TP{+w}{ }\TP{l+lScalar+lScalarPlain}{ensah\TPZhy{}app}
+\TP{+w}{    }\TP{n+nt}{helm}\TP{p}{:}
+\TP{+w}{      }\TP{n+nt}{releaseName}\TP{p}{:}\TP{+w}{ }\TP{l+lScalar+lScalarPlain}{app\TPZhy{}prod}
+\TP{+w}{      }\TP{n+nt}{valueFiles}\TP{p}{:}
+\TP{+w}{      }\TP{p+pIndicator}{\TPZhy{}}\TP{+w}{ }\TP{l+lScalar+lScalarPlain}{values\TPZhy{}prod.yaml}
+\TP{+w}{  }\TP{n+nt}{destination}\TP{p}{:}
+\TP{+w}{    }\TP{n+nt}{server}\TP{p}{:}\TP{+w}{ }\TP{l+lScalar+lScalarPlain}{https://kubernet}\TP{l+lScalar+lScalarPlain}{es.default.svc}
+\TP{+w}{    }\TP{n+nt}{namespace}\TP{p}{:}\TP{+w}{ }\TP{l+lScalar+lScalarPlain}{prod}
+\TP{+w}{  }\TP{n+nt}{syncPolicy}\TP{p}{:}
+\TP{+w}{    }\TP{n+nt}{syncOptions}\TP{p}{:}
+\TP{+w}{    }\TP{p+pIndicator}{\TPZhy{}}\TP{+w}{ }\TP{l+lScalar+lScalarPlain}{CreateNamespace=}\TP{l+lScalar+lScalarPlain}{true}
+\end{Verbatim}
+\end{tcolorbox}
+\clearpage\tagline{TP 08 / CI/CD et GitOps}\section{Bilan, limites et reproduction}
+Les quatre scénarios sont entièrement validés.
+
+Les sorties brutes, captures et révisions Git permettent de relier le code, le pipeline et l’état Kubernetes. Les scripts ciblent explicitement kind-tp7-k8s. Les scénarios introduisent volontairement une dérive et une mauvaise probe ; ils sont destinés exclusivement au namespace dev du laboratoire.
+
+Documentation : https://argo-cd.readthedocs.io/en/stable/user-guide/helm/ et https://argo-cd.readthedocs.io/en/stable/user-guide/auto\_sync/. Sujet : TP 8 Kubernetes, CI/CD et GitOps, ENSAH 2026/2027.
+
+\end{document}

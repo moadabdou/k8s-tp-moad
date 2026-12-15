@@ -1,0 +1,425 @@
+{
+    "apiVersion": "argoproj.io/v1alpha1",
+    "kind": "Application",
+    "metadata": {
+        "annotations": {
+            "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"argoproj.io/v1alpha1\",\"kind\":\"Application\",\"metadata\":{\"annotations\":{},\"name\":\"ensah-app-dev\",\"namespace\":\"argocd\"},\"spec\":{\"destination\":{\"namespace\":\"dev\",\"server\":\"https://kubernetes.default.svc\"},\"project\":\"default\",\"source\":{\"helm\":{\"releaseName\":\"app-dev\",\"valueFiles\":[\"values-dev.yaml\"]},\"path\":\"ensah-app\",\"repoURL\":\"https://github.com/moadabdou/k8s-tp-moad.git\",\"targetRevision\":\"main\"},\"syncPolicy\":{\"automated\":{\"prune\":true,\"selfHeal\":true},\"syncOptions\":[\"CreateNamespace=true\"]}}}\n"
+        },
+        "creationTimestamp": "2026-12-15T11:15:43Z",
+        "generation": 11,
+        "name": "ensah-app-dev",
+        "namespace": "argocd",
+        "resourceVersion": "31711",
+        "uid": "68b3696b-abc0-47b4-a5bf-28a2d3402e53"
+    },
+    "spec": {
+        "destination": {
+            "namespace": "dev",
+            "server": "https://kubernetes.default.svc"
+        },
+        "project": "default",
+        "source": {
+            "helm": {
+                "releaseName": "app-dev",
+                "valueFiles": [
+                    "values-dev.yaml"
+                ]
+            },
+            "path": "ensah-app",
+            "repoURL": "https://github.com/moadabdou/k8s-tp-moad.git",
+            "targetRevision": "main"
+        },
+        "syncPolicy": {
+            "automated": {
+                "prune": true,
+                "selfHeal": true
+            },
+            "syncOptions": [
+                "CreateNamespace=true"
+            ]
+        }
+    },
+    "status": {
+        "controllerNamespace": "argocd",
+        "health": {
+            "lastTransitionTime": "2026-12-15T11:15:47Z",
+            "message": "Caused by apps/Deployment:dev/app-dev-api, apps/Deployment:dev/app-dev-frontend, apps/StatefulSet:dev/app-dev-postgres",
+            "status": "Progressing"
+        },
+        "history": [
+            {
+                "deployStartedAt": "2026-12-15T11:15:46Z",
+                "deployedAt": "2026-12-15T11:15:47Z",
+                "id": 0,
+                "initiatedBy": {
+                    "automated": true
+                },
+                "revision": "20c4ce1b28eb8e26b62680c145d41ee9ec197ac5",
+                "source": {
+                    "helm": {
+                        "releaseName": "app-dev",
+                        "valueFiles": [
+                            "values-dev.yaml"
+                        ]
+                    },
+                    "path": "ensah-app",
+                    "repoURL": "https://github.com/moadabdou/k8s-tp-moad.git",
+                    "targetRevision": "main"
+                }
+            }
+        ],
+        "operationState": {
+            "finishedAt": "2026-12-15T11:15:47Z",
+            "message": "successfully synced (all tasks run)",
+            "operation": {
+                "initiatedBy": {
+                    "automated": true
+                },
+                "retry": {
+                    "limit": 5
+                },
+                "sync": {
+                    "prune": true,
+                    "revision": "20c4ce1b28eb8e26b62680c145d41ee9ec197ac5",
+                    "source": {
+                        "helm": {
+                            "releaseName": "app-dev",
+                            "valueFiles": [
+                                "values-dev.yaml"
+                            ]
+                        },
+                        "path": "ensah-app",
+                        "repoURL": "https://github.com/moadabdou/k8s-tp-moad.git",
+                        "targetRevision": "main"
+                    },
+                    "syncOptions": [
+                        "CreateNamespace=true"
+                    ]
+                }
+            },
+            "phase": "Succeeded",
+            "startedAt": "2026-12-15T11:15:46Z",
+            "syncResult": {
+                "resources": [
+                    {
+                        "group": "networking.k8s.io",
+                        "hookPhase": "Running",
+                        "kind": "NetworkPolicy",
+                        "message": "networkpolicy.networking.k8s.io/app-dev-deny created",
+                        "name": "app-dev-deny",
+                        "namespace": "dev",
+                        "status": "Synced",
+                        "syncPhase": "Sync",
+                        "version": "v1"
+                    },
+                    {
+                        "group": "networking.k8s.io",
+                        "hookPhase": "Running",
+                        "kind": "NetworkPolicy",
+                        "message": "networkpolicy.networking.k8s.io/app-dev-api-egress created",
+                        "name": "app-dev-api-egress",
+                        "namespace": "dev",
+                        "status": "Synced",
+                        "syncPhase": "Sync",
+                        "version": "v1"
+                    },
+                    {
+                        "group": "networking.k8s.io",
+                        "hookPhase": "Running",
+                        "kind": "NetworkPolicy",
+                        "message": "networkpolicy.networking.k8s.io/app-dev-allow-frontend created",
+                        "name": "app-dev-allow-frontend",
+                        "namespace": "dev",
+                        "status": "Synced",
+                        "syncPhase": "Sync",
+                        "version": "v1"
+                    },
+                    {
+                        "group": "networking.k8s.io",
+                        "hookPhase": "Running",
+                        "kind": "NetworkPolicy",
+                        "message": "networkpolicy.networking.k8s.io/app-dev-allow-postgres created",
+                        "name": "app-dev-allow-postgres",
+                        "namespace": "dev",
+                        "status": "Synced",
+                        "syncPhase": "Sync",
+                        "version": "v1"
+                    },
+                    {
+                        "group": "networking.k8s.io",
+                        "hookPhase": "Running",
+                        "kind": "NetworkPolicy",
+                        "message": "networkpolicy.networking.k8s.io/app-dev-allow-api created",
+                        "name": "app-dev-allow-api",
+                        "namespace": "dev",
+                        "status": "Synced",
+                        "syncPhase": "Sync",
+                        "version": "v1"
+                    },
+                    {
+                        "group": "",
+                        "hookPhase": "Running",
+                        "kind": "ConfigMap",
+                        "message": "configmap/app-dev-html created",
+                        "name": "app-dev-html",
+                        "namespace": "dev",
+                        "status": "Synced",
+                        "syncPhase": "Sync",
+                        "version": "v1"
+                    },
+                    {
+                        "group": "",
+                        "hookPhase": "Running",
+                        "kind": "Service",
+                        "message": "service/app-dev-postgres created",
+                        "name": "app-dev-postgres",
+                        "namespace": "dev",
+                        "status": "Synced",
+                        "syncPhase": "Sync",
+                        "version": "v1"
+                    },
+                    {
+                        "group": "",
+                        "hookPhase": "Running",
+                        "kind": "Service",
+                        "message": "service/app-dev-api created",
+                        "name": "app-dev-api",
+                        "namespace": "dev",
+                        "status": "Synced",
+                        "syncPhase": "Sync",
+                        "version": "v1"
+                    },
+                    {
+                        "group": "",
+                        "hookPhase": "Running",
+                        "kind": "Service",
+                        "message": "service/app-dev-frontend created",
+                        "name": "app-dev-frontend",
+                        "namespace": "dev",
+                        "status": "Synced",
+                        "syncPhase": "Sync",
+                        "version": "v1"
+                    },
+                    {
+                        "group": "apps",
+                        "hookPhase": "Running",
+                        "images": [
+                            "ghcr.io/moadabdou/ensah-api:de09aa333193caeb702daac3be659cb2a498ddb9"
+                        ],
+                        "kind": "Deployment",
+                        "message": "deployment.apps/app-dev-api created",
+                        "name": "app-dev-api",
+                        "namespace": "dev",
+                        "status": "Synced",
+                        "syncPhase": "Sync",
+                        "version": "v1"
+                    },
+                    {
+                        "group": "apps",
+                        "hookPhase": "Running",
+                        "images": [
+                            "nginxinc/nginx-unprivileged:1.28-alpine"
+                        ],
+                        "kind": "Deployment",
+                        "message": "deployment.apps/app-dev-frontend created",
+                        "name": "app-dev-frontend",
+                        "namespace": "dev",
+                        "status": "Synced",
+                        "syncPhase": "Sync",
+                        "version": "v1"
+                    },
+                    {
+                        "group": "apps",
+                        "hookPhase": "Running",
+                        "images": [
+                            "postgres:16"
+                        ],
+                        "kind": "StatefulSet",
+                        "message": "statefulset.apps/app-dev-postgres created",
+                        "name": "app-dev-postgres",
+                        "namespace": "dev",
+                        "status": "Synced",
+                        "syncPhase": "Sync",
+                        "version": "v1"
+                    },
+                    {
+                        "group": "gateway.networking.k8s.io",
+                        "hookPhase": "Running",
+                        "kind": "Gateway",
+                        "message": "gateway.gateway.networking.k8s.io/app-dev-gateway created",
+                        "name": "app-dev-gateway",
+                        "namespace": "dev",
+                        "status": "Synced",
+                        "syncPhase": "Sync",
+                        "version": "v1"
+                    },
+                    {
+                        "group": "gateway.networking.k8s.io",
+                        "hookPhase": "Running",
+                        "kind": "HTTPRoute",
+                        "message": "httproute.gateway.networking.k8s.io/app-dev-route created",
+                        "name": "app-dev-route",
+                        "namespace": "dev",
+                        "status": "Synced",
+                        "syncPhase": "Sync",
+                        "version": "v1"
+                    }
+                ],
+                "revision": "20c4ce1b28eb8e26b62680c145d41ee9ec197ac5",
+                "source": {
+                    "helm": {
+                        "releaseName": "app-dev",
+                        "valueFiles": [
+                            "values-dev.yaml"
+                        ]
+                    },
+                    "path": "ensah-app",
+                    "repoURL": "https://github.com/moadabdou/k8s-tp-moad.git",
+                    "targetRevision": "main"
+                }
+            }
+        },
+        "reconciledAt": "2026-12-15T11:15:47Z",
+        "resourceHealthSource": "appTree",
+        "resources": [
+            {
+                "kind": "ConfigMap",
+                "name": "app-dev-html",
+                "namespace": "dev",
+                "status": "Synced",
+                "version": "v1"
+            },
+            {
+                "kind": "Service",
+                "name": "app-dev-api",
+                "namespace": "dev",
+                "status": "Synced",
+                "version": "v1"
+            },
+            {
+                "kind": "Service",
+                "name": "app-dev-frontend",
+                "namespace": "dev",
+                "status": "Synced",
+                "version": "v1"
+            },
+            {
+                "kind": "Service",
+                "name": "app-dev-postgres",
+                "namespace": "dev",
+                "status": "Synced",
+                "version": "v1"
+            },
+            {
+                "group": "apps",
+                "kind": "Deployment",
+                "name": "app-dev-api",
+                "namespace": "dev",
+                "status": "Synced",
+                "version": "v1"
+            },
+            {
+                "group": "apps",
+                "kind": "Deployment",
+                "name": "app-dev-frontend",
+                "namespace": "dev",
+                "status": "Synced",
+                "version": "v1"
+            },
+            {
+                "group": "apps",
+                "kind": "StatefulSet",
+                "name": "app-dev-postgres",
+                "namespace": "dev",
+                "status": "Synced",
+                "version": "v1"
+            },
+            {
+                "group": "gateway.networking.k8s.io",
+                "kind": "Gateway",
+                "name": "app-dev-gateway",
+                "namespace": "dev",
+                "status": "Synced",
+                "version": "v1"
+            },
+            {
+                "group": "gateway.networking.k8s.io",
+                "kind": "HTTPRoute",
+                "name": "app-dev-route",
+                "namespace": "dev",
+                "status": "Synced",
+                "version": "v1"
+            },
+            {
+                "group": "networking.k8s.io",
+                "kind": "NetworkPolicy",
+                "name": "app-dev-allow-api",
+                "namespace": "dev",
+                "status": "Synced",
+                "version": "v1"
+            },
+            {
+                "group": "networking.k8s.io",
+                "kind": "NetworkPolicy",
+                "name": "app-dev-allow-frontend",
+                "namespace": "dev",
+                "status": "Synced",
+                "version": "v1"
+            },
+            {
+                "group": "networking.k8s.io",
+                "kind": "NetworkPolicy",
+                "name": "app-dev-allow-postgres",
+                "namespace": "dev",
+                "status": "Synced",
+                "version": "v1"
+            },
+            {
+                "group": "networking.k8s.io",
+                "kind": "NetworkPolicy",
+                "name": "app-dev-api-egress",
+                "namespace": "dev",
+                "status": "Synced",
+                "version": "v1"
+            },
+            {
+                "group": "networking.k8s.io",
+                "kind": "NetworkPolicy",
+                "name": "app-dev-deny",
+                "namespace": "dev",
+                "status": "Synced",
+                "version": "v1"
+            }
+        ],
+        "sourceHydrator": {},
+        "sourceType": "Helm",
+        "summary": {
+            "images": [
+                "ghcr.io/moadabdou/ensah-api:de09aa333193caeb702daac3be659cb2a498ddb9",
+                "nginxinc/nginx-unprivileged:1.28-alpine",
+                "postgres:16"
+            ]
+        },
+        "sync": {
+            "comparedTo": {
+                "destination": {
+                    "namespace": "dev",
+                    "server": "https://kubernetes.default.svc"
+                },
+                "source": {
+                    "helm": {
+                        "releaseName": "app-dev",
+                        "valueFiles": [
+                            "values-dev.yaml"
+                        ]
+                    },
+                    "path": "ensah-app",
+                    "repoURL": "https://github.com/moadabdou/k8s-tp-moad.git",
+                    "targetRevision": "main"
+                }
+            },
+            "revision": "20c4ce1b28eb8e26b62680c145d41ee9ec197ac5",
+            "status": "Synced"
+        }
+    }
+}

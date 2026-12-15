@@ -1,0 +1,5 @@
+2026-12-15T11:21:09.935073+00:00
+$ kubectl --context=kind-tp7-k8s -n dev scale deployment/app-dev-api --replicas=5
+deployment.apps/app-dev-api scaled
+
+exit=0

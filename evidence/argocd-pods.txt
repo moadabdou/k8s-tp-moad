@@ -1,0 +1,13 @@
+2026-12-15T11:16:00.633752+00:00
+$ kubectl --context=kind-tp7-k8s -n argocd get pods -o wide
+NAME                                                READY   STATUS        RESTARTS   AGE   IP            NODE                    NOMINATED NODE   READINESS GATES
+argocd-application-controller-0                     1/1     Running       0          81s   10.244.0.25   tp7-k8s-control-plane   <none>           <none>
+argocd-applicationset-controller-7b9b84cbc9-xl5jd   1/1     Running       0          82s   10.244.0.22   tp7-k8s-control-plane   <none>           <none>
+argocd-dex-server-65878d4f9d-n2qgk                  1/1     Running       0          82s   10.244.0.20   tp7-k8s-control-plane   <none>           <none>
+argocd-notifications-controller-74b746664f-h92bv    1/1     Running       0          81s   10.244.0.21   tp7-k8s-control-plane   <none>           <none>
+argocd-redis-8474ffdcc4-66n7h                       1/1     Running       0          81s   10.244.0.19   tp7-k8s-control-plane   <none>           <none>
+argocd-repo-server-5cd4659976-hhcbt                 1/1     Running       0          81s   10.244.0.23   tp7-k8s-control-plane   <none>           <none>
+argocd-server-7cff76bf-xjvh2                        1/1     Terminating   0          81s   10.244.0.24   tp7-k8s-control-plane   <none>           <none>
+argocd-server-f96ff4b9c-7d24p                       1/1     Running       0          32s   10.244.0.26   tp7-k8s-control-plane   <none>           <none>
+
+exit=0

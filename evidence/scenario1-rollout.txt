@@ -1,0 +1,5 @@
+2026-12-15T11:21:02.242017+00:00
+$ kubectl --context=kind-tp7-k8s -n dev rollout status deployment/app-dev-api --timeout=180s
+deployment "app-dev-api" successfully rolled out
+
+exit=0

@@ -1,0 +1,18 @@
+2026-12-15T11:21:09.752042+00:00
+$ kubectl --context=kind-tp7-k8s -n dev get deployment,service,pods -o wide
+NAME                               READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES                                                                 SELECTOR
+deployment.apps/app-dev-api        1/1     1            1           5m22s   api          ghcr.io/moadabdou/ensah-api:c54f67b18d121e7de8d02875e51e994ce2e94743   app=api,app.kubernetes.io/instance=app-dev
+deployment.apps/app-dev-frontend   1/1     1            1           5m22s   frontend     nginxinc/nginx-unprivileged:1.28-alpine                                app=frontend,app.kubernetes.io/instance=app-dev
+
+NAME                       TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE     SELECTOR
+service/app-dev-api        ClusterIP   10.96.186.127   <none>        8000/TCP   5m22s   app.kubernetes.io/instance=app-dev,app=api
+service/app-dev-frontend   ClusterIP   10.96.26.229    <none>        8080/TCP   5m22s   app.kubernetes.io/instance=app-dev,app=frontend
+service/app-dev-postgres   ClusterIP   None            <none>        5432/TCP   5m22s   app.kubernetes.io/instance=app-dev,app=postgres
+
+NAME                                    READY   STATUS    RESTARTS        AGE     IP            NODE                    NOMINATED NODE   READINESS GATES
+pod/app-dev-api-b779b5749-5s5m8         1/1     Running   0               36s     10.244.0.32   tp7-k8s-control-plane   <none>           <none>
+pod/app-dev-frontend-5b4b77f46f-j9gpt   1/1     Running   0               5m22s   10.244.0.28   tp7-k8s-control-plane   <none>           <none>
+pod/app-dev-postgres-0                  1/1     Running   0               5m22s   10.244.0.29   tp7-k8s-control-plane   <none>           <none>
+pod/pirate                              1/1     Running   6 (7m38s ago)   37h     10.244.0.18   tp7-k8s-control-plane   <none>           <none>
+
+exit=0

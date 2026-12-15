@@ -1,0 +1,180 @@
+v3.6.6
+Applications
+ApplicationSets
+Resources
+Settings
+User Info
+Documentation
+Resource filters
+NAME
+KINDS
+SYNC STATUS
+Synced
+14
+OutOfSync
+0
+HEALTH STATUS
+Progressing
+0
+Suspended
+0
+Healthy
+16
+Degraded
+0
+Missing
+0
+Unknown
+0
+Applications
+ensah-app-dev
+APPLICATION DETAILS TREE
+DETAILS
+DIFF
+SYNC
+SYNC STATUS
+HISTORY AND ROLLBACK
+DELETE
+REFRESH
+APP HEALTH
+ Healthy
+SYNC STATUS
+ Synced
+to
+main
+(45deaaa)
+Auto sync is enabled.
+Author:
+moadabdou <abdellawy553@gmail.com> -
+Comment:
+Revert "Exercise: incorrect API probe port"
+LAST SYNC
+ Sync OK
+to
+45deaaa 
+Succeeded a few seconds ago (Tue Dec 15 2026 11:22:45 GMT+0000)
+Author:
+moadabdou <abdellawy553@gmail.com> -
+Comment:
+Revert "Exercise: incorrect API probe port"
+100%
+
+
+cm
+app-dev-html
+7 minutes
+ensah-app-dev
+7 minutes
+
+
+svc
+app-dev-api
+2 minutes
+
+
+svc
+app-dev-frontend
+7 minutes
+
+
+svc
+app-dev-postgres
+7 minutes
+
+
+deploy
+app-dev-api
+7 minutesrev:4
+
+
+rs
+app-dev-api-b779b5749
+2 minutesrev:4
+
+
+pod
+app-dev-api-b779b5749-5s5m8
+2 minutesrunning1/1more
+
+
+rs
+app-dev-api-5b9984b84f
+a minuterev:3
+
+
+rs
+app-dev-api-5d4678d877
+7 minutesrev:1
+
+
+deploy
+app-dev-frontend
+7 minutesrev:1
+
+
+rs
+app-dev-frontend-5b4b77f46f
+7 minutesrev:1
+
+
+pod
+app-dev-frontend-5b4b77f46f-j9gpt
+7 minutesrunning1/1more
+
+
+sts
+app-dev-postgres
+7 minutes
+
+
+pvc
+data-app-dev-postgres-0
+2 days
+
+
+pod
+app-dev-postgres-0
+7 minutesrunning1/1more
+CR
+
+
+controllerrevision
+app-dev-postgres-68f8f9869
+7 minutesrev:1
+G
+
+
+gateway
+app-dev-gateway
+7 minutes
+HTTPR
+
+
+httproute
+app-dev-route
+7 minutes
+
+
+netpol
+app-dev-allow-api
+7 minutes
+
+
+netpol
+app-dev-allow-frontend
+7 minutes
+
+
+netpol
+app-dev-allow-postgres
+7 minutes
+
+
+netpol
+app-dev-api-egress
+7 minutes
+
+
+netpol
+app-dev-deny
+7 minutes

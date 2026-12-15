@@ -1,0 +1,5 @@
+2026-12-15T11:21:18.550540+00:00
+$ kubectl --context=kind-tp7-k8s -n dev delete svc app-dev-api
+service "app-dev-api" deleted from dev namespace
+
+exit=0
