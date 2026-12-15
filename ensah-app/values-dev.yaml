@@ -1,7 +1,7 @@
 api:
   image:
     repository: ghcr.io/moadabdou/ensah-api
-    tag: bootstrap
+    tag: de09aa333193caeb702daac3be659cb2a498ddb9
   replicas: 1
 postgres:
   storage: 1Gi
