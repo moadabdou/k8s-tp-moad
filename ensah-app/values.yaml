@@ -1,0 +1,42 @@
+api:
+  image:
+    repository: ensah/api
+    tag: '1.0'
+  replicas: 1
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 250m
+      memory: 128Mi
+frontend:
+  image:
+    repository: nginxinc/nginx-unprivileged
+    tag: 1.28-alpine
+  replicas: 1
+  resources:
+    requests:
+      cpu: 10m
+      memory: 16Mi
+    limits:
+      cpu: 100m
+      memory: 64Mi
+postgres:
+  image:
+    repository: postgres
+    tag: '16'
+  storage: 1Gi
+  existingSecret: db-cred
+  resources:
+    requests:
+      cpu: 25m
+      memory: 64Mi
+    limits:
+      cpu: 250m
+      memory: 192Mi
+gateway:
+  className: eg
+networkPolicy:
+  enabled: true
+  egress: true

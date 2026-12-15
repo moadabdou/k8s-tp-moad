@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: {{ include "app.name" . }}-postgres
+  labels: {app.kubernetes.io/instance: "{{ .Release.Name }}", app: postgres}
+spec:
+  serviceName: {{ include "app.name" . }}-postgres
+  replicas: 1
+  selector:
+    matchLabels: {app.kubernetes.io/instance: "{{ .Release.Name }}", app: postgres}
+  template:
+    metadata:
+      labels: {app.kubernetes.io/instance: "{{ .Release.Name }}", app: postgres}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 999
+        runAsGroup: 999
+        fsGroup: 999
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+      - name: postgres
+        image: "{{ .Values.postgres.image.repository }}:{{ .Values.postgres.image.tag }}"
+        imagePullPolicy: IfNotPresent
+        securityContext:
+          {{- include "app.containerSecurity" . | nindent 10 }}
+        resources:
+          {{- toYaml .Values.postgres.resources | nindent 10 }}
+        ports: [{name: tcp, containerPort: 5432}]
+        envFrom:
+        - secretRef: {name: "{{ .Values.postgres.existingSecret }}"}
+        env: [{name: PGDATA, value: /var/lib/postgresql/data/pgdata}]
+        readinessProbe:
+          exec:
+            command: [sh, -c, 'pg_isready -U "$POSTGRES_USER" -d "$POSTGRES_DB"']
+        volumeMounts:
+        - {name: data, mountPath: /var/lib/postgresql/data}
+        - {name: tmp, mountPath: /tmp}
+        - {name: run, mountPath: /var/run/postgresql}
+      volumes:
+      - {name: tmp, emptyDir: {}}
+      - {name: run, emptyDir: {}}
+  persistentVolumeClaimRetentionPolicy: {whenDeleted: Retain, whenScaled: Retain}
+  volumeClaimTemplates:
+  - metadata: {name: data}
+    spec:
+      accessModes: [ReadWriteOnce]
+      resources:
+        requests: {storage: "{{ .Values.postgres.storage }}"}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "app.name" . }}-postgres
+spec:
+  selector: {app.kubernetes.io/instance: "{{ .Release.Name }}", app: postgres}
+  ports: [{port: 5432, targetPort: tcp}]
+  clusterIP: None

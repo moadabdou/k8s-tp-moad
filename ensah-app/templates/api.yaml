@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "app.name" . }}-api
+  labels: {app.kubernetes.io/instance: "{{ .Release.Name }}", app: api}
+spec:
+  replicas: {{ .Values.api.replicas }}
+  selector:
+    matchLabels: {app.kubernetes.io/instance: "{{ .Release.Name }}", app: api}
+  template:
+    metadata:
+      labels: {app.kubernetes.io/instance: "{{ .Release.Name }}", app: api}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+      - name: api
+        image: "{{ .Values.api.image.repository }}:{{ .Values.api.image.tag }}"
+        imagePullPolicy: IfNotPresent
+        securityContext:
+          {{- include "app.containerSecurity" . | nindent 10 }}
+        resources:
+          {{- toYaml .Values.api.resources | nindent 10 }}
+        ports: [{name: tcp, containerPort: 8000}]
+        env:
+        - {name: DB_HOST, value: "{{ include "app.name" . }}-postgres"}
+        - {name: PYTHONDONTWRITEBYTECODE, value: "1"}
+        envFrom:
+        - secretRef: {name: "{{ .Values.postgres.existingSecret }}"}
+        readinessProbe:
+          httpGet: {path: /api/health, port: tcp}
+          periodSeconds: 5
+        livenessProbe:
+          httpGet: {path: /api/health, port: tcp}
+          initialDelaySeconds: 10
+        volumeMounts:
+        - {name: tmp, mountPath: /tmp}
+      volumes:
+      - {name: tmp, emptyDir: {}}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "app.name" . }}-api
+spec:
+  selector: {app.kubernetes.io/instance: "{{ .Release.Name }}", app: api}
+  ports: [{port: 8000, targetPort: tcp}]

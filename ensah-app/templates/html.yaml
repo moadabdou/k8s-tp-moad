@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "app.name" . }}-html
+data:
+  index.html: |
+    <!doctype html>
+    <html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TP7 · Kubernetes</title><style>
+    body{margin:0;background:#eef5f7;color:#17365d;font:18px system-ui}main{max-width:780px;margin:12vh auto;padding:40px;background:white;border-top:6px solid #187b87;border-radius:12px}small{color:#187b87;letter-spacing:.12em}h1{font-size:44px}button{background:#187b87;color:white;border:0;border-radius:6px;padding:14px 22px;cursor:pointer}pre{background:#111318;color:#e6edf3;padding:24px;white-space:pre-wrap}footer{color:#627487;font-size:14px;margin-top:30px}</style>
+    <main><small>ENSAH / CLOUD ET VIRTUALISATION</small><h1>Application 3-tiers</h1><p>NGINX → API Flask → PostgreSQL</p><button id="visit">Enregistrer une visite</button><pre id="result" role="status">Connexion…</pre><footer>TP 07 · El Abdellaoui Moad · 2026/2027</footer></main>
+    <script>async function visit(){try{const r=await fetch('/api/visites');if(!r.ok)throw Error('HTTP '+r.status);document.querySelector('#result').textContent=JSON.stringify(await r.json(),null,2)}catch(e){document.querySelector('#result').textContent='API indisponible : '+e.message}}document.querySelector('#visit').onclick=visit;visit();</script></html>

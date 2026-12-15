@@ -1,0 +1,137 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=21mm,top=23mm,bottom=21mm,headheight=15pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{DejaVu Sans}
+\setmonofont{DejaVu Sans Mono}[Scale=0.82]
+\usepackage{babel}
+\babelprovide[main,import]{french}
+\usepackage{needspace}
+\usepackage{graphicx,xcolor,booktabs,tabularx,array,enumitem,fancyhdr,titlesec,tcolorbox,hyperref,fvextra,caption,xurl}
+\definecolor{navy}{HTML}{17365D}
+\definecolor{teal}{HTML}{187B87}
+\definecolor{ink}{HTML}{253647}
+\definecolor{muted}{HTML}{627487}
+\definecolor{pale}{HTML}{EEF5F7}
+\definecolor{codebg}{HTML}{111318}
+\definecolor{codefg}{HTML}{E6EDF3}
+\tcbuselibrary{breakable,skins}
+\tcbset{terminalbox/.style={enhanced,breakable,colback=codebg,colframe=codebg,coltext=codefg,boxrule=0pt,arc=1.5mm,left=2mm,right=2mm,top=1.5mm,bottom=1.5mm,before skip=6pt,after skip=6pt}}
+
+\makeatletter
+\def\TP@reset{\let\TP@it=\relax \let\TP@bf=\relax%
+    \let\TP@ul=\relax \let\TP@tc=\relax%
+    \let\TP@bc=\relax \let\TP@ff=\relax}
+\def\TP@tok#1{\csname TP@tok@#1\endcsname}
+\def\TP@toks#1+{\ifx\relax#1\empty\else%
+    \TP@tok{#1}\expandafter\TP@toks\fi}
+\def\TP@do#1{\TP@bc{\TP@tc{\TP@ul{%
+    \TP@it{\TP@bf{\TP@ff{#1}}}}}}}
+\def\TP#1#2{\TP@reset\TP@toks#1+\relax+\TP@do{#2}}
+
+\@namedef{TP@tok@}{\def\TP@tc##1{\textcolor[rgb]{0.90,0.93,0.95}{##1}}}
+\@namedef{TP@tok@c}{\def\TP@tc##1{\textcolor[rgb]{0.55,0.58,0.62}{##1}}}
+\@namedef{TP@tok@k}{\def\TP@tc##1{\textcolor[rgb]{0.77,0.71,0.99}{##1}}}
+\@namedef{TP@tok@n}{\def\TP@tc##1{\textcolor[rgb]{0.90,0.93,0.95}{##1}}}
+\@namedef{TP@tok@nb}{\def\TP@tc##1{\textcolor[rgb]{0.49,0.83,0.99}{##1}}}
+\@namedef{TP@tok@na}{\def\TP@tc##1{\textcolor[rgb]{0.77,0.71,0.99}{##1}}}
+\@namedef{TP@tok@nv}{\def\TP@tc##1{\textcolor[rgb]{0.95,0.80,0.56}{##1}}}
+\@namedef{TP@tok@nt}{\def\TP@tc##1{\textcolor[rgb]{0.49,0.83,0.99}{##1}}}
+\@namedef{TP@tok@s}{\def\TP@tc##1{\textcolor[rgb]{0.65,0.84,0.65}{##1}}}
+\@namedef{TP@tok@m}{\def\TP@tc##1{\textcolor[rgb]{0.95,0.80,0.56}{##1}}}
+\@namedef{TP@tok@o}{\def\TP@tc##1{\textcolor[rgb]{0.54,0.87,1.00}{##1}}}
+\@namedef{TP@tok@gp}{\def\TP@tc##1{\textcolor[rgb]{0.43,0.91,0.72}{##1}}}
+\@namedef{TP@tok@gh}{\let\TP@bf=\textbf\def\TP@tc##1{\textcolor[rgb]{0.49,0.83,0.99}{##1}}}
+\@namedef{TP@tok@gi}{\def\TP@tc##1{\textcolor[rgb]{0.65,0.84,0.65}{##1}}}
+\@namedef{TP@tok@gr}{\def\TP@tc##1{\textcolor[rgb]{0.99,0.65,0.65}{##1}}}
+\@namedef{TP@tok@go}{\def\TP@tc##1{\textcolor[rgb]{0.90,0.93,0.95}{##1}}}
+\@namedef{TP@tok@w}{\def\TP@tc##1{\textcolor[rgb]{0.90,0.93,0.95}{##1}}}
+\@namedef{TP@tok@kc}{\def\TP@tc##1{\textcolor[rgb]{0.77,0.71,0.99}{##1}}}
+\@namedef{TP@tok@kd}{\def\TP@tc##1{\textcolor[rgb]{0.77,0.71,0.99}{##1}}}
+\@namedef{TP@tok@kn}{\def\TP@tc##1{\textcolor[rgb]{0.77,0.71,0.99}{##1}}}
+\@namedef{TP@tok@kp}{\def\TP@tc##1{\textcolor[rgb]{0.77,0.71,0.99}{##1}}}
+\@namedef{TP@tok@kr}{\def\TP@tc##1{\textcolor[rgb]{0.77,0.71,0.99}{##1}}}
+\@namedef{TP@tok@kt}{\def\TP@tc##1{\textcolor[rgb]{0.77,0.71,0.99}{##1}}}
+\@namedef{TP@tok@bp}{\def\TP@tc##1{\textcolor[rgb]{0.49,0.83,0.99}{##1}}}
+\@namedef{TP@tok@nc}{\def\TP@tc##1{\textcolor[rgb]{0.90,0.93,0.95}{##1}}}
+\@namedef{TP@tok@no}{\def\TP@tc##1{\textcolor[rgb]{0.90,0.93,0.95}{##1}}}
+\@namedef{TP@tok@nd}{\def\TP@tc##1{\textcolor[rgb]{0.90,0.93,0.95}{##1}}}
+\@namedef{TP@tok@ni}{\def\TP@tc##1{\textcolor[rgb]{0.90,0.93,0.95}{##1}}}
+\@namedef{TP@tok@ne}{\def\TP@tc##1{\textcolor[rgb]{0.90,0.93,0.95}{##1}}}
+\@namedef{TP@tok@nf}{\def\TP@tc##1{\textcolor[rgb]{0.90,0.93,0.95}{##1}}}
+\@namedef{TP@tok@fm}{\def\TP@tc##1{\textcolor[rgb]{0.90,0.93,0.95}{##1}}}
+\@namedef{TP@tok@py}{\def\TP@tc##1{\textcolor[rgb]{0.90,0.93,0.95}{##1}}}
+\@namedef{TP@tok@nl}{\def\TP@tc##1{\textcolor[rgb]{0.90,0.93,0.95}{##1}}}
+\@namedef{TP@tok@nn}{\def\TP@tc##1{\textcolor[rgb]{0.90,0.93,0.95}{##1}}}
+\@namedef{TP@tok@nx}{\def\TP@tc##1{\textcolor[rgb]{0.90,0.93,0.95}{##1}}}
+\@namedef{TP@tok@vc}{\def\TP@tc##1{\textcolor[rgb]{0.95,0.80,0.56}{##1}}}
+\@namedef{TP@tok@vg}{\def\TP@tc##1{\textcolor[rgb]{0.95,0.80,0.56}{##1}}}
+\@namedef{TP@tok@vi}{\def\TP@tc##1{\textcolor[rgb]{0.95,0.80,0.56}{##1}}}
+\@namedef{TP@tok@vm}{\def\TP@tc##1{\textcolor[rgb]{0.95,0.80,0.56}{##1}}}
+\@namedef{TP@tok@sa}{\def\TP@tc##1{\textcolor[rgb]{0.65,0.84,0.65}{##1}}}
+\@namedef{TP@tok@sb}{\def\TP@tc##1{\textcolor[rgb]{0.65,0.84,0.65}{##1}}}
+\@namedef{TP@tok@sc}{\def\TP@tc##1{\textcolor[rgb]{0.65,0.84,0.65}{##1}}}
+\@namedef{TP@tok@dl}{\def\TP@tc##1{\textcolor[rgb]{0.65,0.84,0.65}{##1}}}
+\@namedef{TP@tok@sd}{\def\TP@tc##1{\textcolor[rgb]{0.65,0.84,0.65}{##1}}}
+\@namedef{TP@tok@s2}{\def\TP@tc##1{\textcolor[rgb]{0.65,0.84,0.65}{##1}}}
+\@namedef{TP@tok@se}{\def\TP@tc##1{\textcolor[rgb]{0.65,0.84,0.65}{##1}}}
+\@namedef{TP@tok@sh}{\def\TP@tc##1{\textcolor[rgb]{0.65,0.84,0.65}{##1}}}
+\@namedef{TP@tok@si}{\def\TP@tc##1{\textcolor[rgb]{0.65,0.84,0.65}{##1}}}
+\@namedef{TP@tok@sx}{\def\TP@tc##1{\textcolor[rgb]{0.65,0.84,0.65}{##1}}}
+\@namedef{TP@tok@sr}{\def\TP@tc##1{\textcolor[rgb]{0.65,0.84,0.65}{##1}}}
+\@namedef{TP@tok@s1}{\def\TP@tc##1{\textcolor[rgb]{0.65,0.84,0.65}{##1}}}
+\@namedef{TP@tok@ss}{\def\TP@tc##1{\textcolor[rgb]{0.65,0.84,0.65}{##1}}}
+\@namedef{TP@tok@mb}{\def\TP@tc##1{\textcolor[rgb]{0.95,0.80,0.56}{##1}}}
+\@namedef{TP@tok@mf}{\def\TP@tc##1{\textcolor[rgb]{0.95,0.80,0.56}{##1}}}
+\@namedef{TP@tok@mh}{\def\TP@tc##1{\textcolor[rgb]{0.95,0.80,0.56}{##1}}}
+\@namedef{TP@tok@mi}{\def\TP@tc##1{\textcolor[rgb]{0.95,0.80,0.56}{##1}}}
+\@namedef{TP@tok@il}{\def\TP@tc##1{\textcolor[rgb]{0.95,0.80,0.56}{##1}}}
+\@namedef{TP@tok@mo}{\def\TP@tc##1{\textcolor[rgb]{0.95,0.80,0.56}{##1}}}
+\@namedef{TP@tok@ow}{\def\TP@tc##1{\textcolor[rgb]{0.54,0.87,1.00}{##1}}}
+\@namedef{TP@tok@ch}{\def\TP@tc##1{\textcolor[rgb]{0.55,0.58,0.62}{##1}}}
+\@namedef{TP@tok@cm}{\def\TP@tc##1{\textcolor[rgb]{0.55,0.58,0.62}{##1}}}
+\@namedef{TP@tok@cp}{\def\TP@tc##1{\textcolor[rgb]{0.55,0.58,0.62}{##1}}}
+\@namedef{TP@tok@cpf}{\def\TP@tc##1{\textcolor[rgb]{0.55,0.58,0.62}{##1}}}
+\@namedef{TP@tok@c1}{\def\TP@tc##1{\textcolor[rgb]{0.55,0.58,0.62}{##1}}}
+\@namedef{TP@tok@cs}{\def\TP@tc##1{\textcolor[rgb]{0.55,0.58,0.62}{##1}}}
+
+\def\TPZbs{\char`\\}
+\def\TPZus{\char`\_}
+\def\TPZob{\char`\{}
+\def\TPZcb{\char`\}}
+\def\TPZca{\char`\^}
+\def\TPZam{\char`\&}
+\def\TPZlt{\char`\<}
+\def\TPZgt{\char`\>}
+\def\TPZsh{\char`\#}
+\def\TPZpc{\char`\%}
+\def\TPZdl{\char`\$}
+\def\TPZhy{\char`\-}
+\def\TPZsq{\char`\'}
+\def\TPZdq{\char`\"}
+\def\TPZti{\char`\~}
+% for compatibility with earlier versions
+\def\TPZat{@}
+\def\TPZlb{[}
+\def\TPZrb{]}
+\makeatother
+
+\color{ink}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=navy,pdftitle={TP7 Kubernetes — Packaging Helm},pdfauthor={El Abdellaoui Moad}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt}\setlength{\emergencystretch}{3em}
+\linespread{1.08}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=3pt}
+\titleformat{\section}{\LARGE\bfseries\raggedright\color{navy}}{\thesection\enspace}{0pt}{}
+\titleformat{\subsection}{\large\bfseries\color{navy}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{5pt}{13pt}
+\titlespacing*{\subsection}{0pt}{11pt}{3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{muted}ENSAH / CLOUD ET VIRTUALISATION}
+\fancyhead[R]{\footnotesize\color{teal}TP 07 · KUBERNETES}
+\fancyfoot[L]{\footnotesize\color{muted}El Abdellaoui Moad}
+\fancyfoot[R]{\footnotesize\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\tagline}[1]{{\small\bfseries\color{teal}\MakeUppercase{#1}}\par}
+\newcommand{\note}[2]{\begin{tcolorbox}[colback=pale,colframe=pale,boxrule=0pt,arc=2mm,left=3mm,right=3mm,top=2mm,bottom=2mm]\textbf{\color{teal}#1}\par #2\end{tcolorbox}}
+\captionsetup{font=small,labelfont=bf,labelsep=period,hypcap=false}
+\newcommand{\shot}[3]{\begin{center}\includegraphics[width=\linewidth,height=#3,keepaspectratio]{#1}\captionof{figure}{#2}\end{center}}
+\renewcommand{\arraystretch}{1.28}
