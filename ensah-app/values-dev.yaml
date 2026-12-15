@@ -2,6 +2,7 @@ api:
   image:
     repository: ghcr.io/moadabdou/ensah-api
     tag: c54f67b18d121e7de8d02875e51e994ce2e94743
+  probePort: 9999
   replicas: 1
 postgres:
   storage: 1Gi
