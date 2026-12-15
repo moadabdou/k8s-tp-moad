@@ -1,0 +1,23 @@
+api:
+  image:
+    repository: ghcr.io/moadabdou/ensah-api
+    tag: bootstrap
+  replicas: 3
+  resources:
+    limits:
+      cpu: 500m
+      memory: 256Mi
+    requests:
+      cpu: 100m
+      memory: 128Mi
+frontend:
+  replicas: 3
+postgres:
+  resources:
+    limits:
+      cpu: 500m
+      memory: 256Mi
+    requests:
+      cpu: 50m
+      memory: 128Mi
+  storage: 5Gi
